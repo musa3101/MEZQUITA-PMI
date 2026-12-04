@@ -1,0 +1,39 @@
+name: Sincronizar horarios de Mawaqit
+
+on:
+  schedule:
+    # Comprobación diaria a las 04:00 UTC (05:00/06:00 hora local Palma)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-mawaqit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout rama dev
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ejecutar sincronización con Mawaqit
+        run: python3 sync-mawaqit.py
+
+      - name: Comprobar y guardar cambios si los hay
+        run: |
+          if git diff --quiet assets/main.js assets/horario-mensual.html assets/mawaqit-data.json; then
+            echo "Sin cambios en los horarios de Mawaqit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/main.js assets/horario-mensual.html assets/mawaqit-data.json
+          git commit -m "chore(mawaqit): sincronizar horarios oficiales"
+          git push origin dev

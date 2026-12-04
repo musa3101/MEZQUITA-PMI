@@ -18,9 +18,15 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     
-    <!-- Google Fonts -->
+    <!-- Fontshare + Google Fonts (Boska / Satoshi / IBM Plex Sans / Arabic / Bengali) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@2,1&display=swap" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@2,1&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&amp;family=Playfair+Display:ital,wght@0,400..800;1,400..800&amp;family=Amiri:ital,wght@0,400;0,700;1,400;1,700&amp;family=Cairo:wght@300..700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
     
     <!-- Translation System -->
     <script src="assets/i18n.js"></script>
@@ -35,15 +41,17 @@
                         "primary-fixed": "#ffdea5", "primary": "#a87c2b", "tertiary": "#0f4c3a", "surface": "#faf9f7", "background": "#faf9f7", "on-surface": "#1a1a1a", "on-background": "#1a1a1a"
                     },
                     "fontFamily": {
-                        "body-md": ["Outfit", "Cairo", "sans-serif"],
-                        "headline-sm": ["Playfair Display", "Amiri", "serif"],
-                        "display-lg": ["Playfair Display", "Amiri", "serif"]
+                        "sans": ["Satoshi", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "body-md": ["Satoshi", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "headline-sm": ["Boska", "IBM Plex Sans Arabic", "Amiri", "Noto Sans Bengali", "serif"],
+                        "display-lg": ["Boska", "IBM Plex Sans Arabic", "Amiri", "Noto Sans Bengali", "serif"],
+                        "legal": ["IBM Plex Sans", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"]
                     }
                 }
             }
         }
     </script>
-    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/style.css?v=2.5">
 </head>
 <body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden selection:bg-primary/20 selection:text-primary">
     
@@ -120,17 +128,17 @@
                         </h3>
                         <div class="flex justify-center items-center gap-6 md:gap-12 text-center" id="ramadan-countdown" dir="ltr">
                             <div class="flex flex-col items-center">
-                                <span class="text-5xl md:text-7xl font-black text-white font-['Outfit'] block drop-shadow-md" id="r-d">00</span>
+                                <span class="text-5xl md:text-7xl font-black text-white font-body-md tabular-nums block drop-shadow-md" id="r-d">00</span>
                                 <span class="text-xs md:text-sm uppercase text-white/50 mt-2 block font-semibold tracking-wider" data-i18n="prayer.days">Días</span>
                             </div>
                             <span class="text-4xl md:text-6xl text-primary/40 -mt-6 font-light">:</span>
                             <div class="flex flex-col items-center">
-                                <span class="text-5xl md:text-7xl font-black text-white font-['Outfit'] block drop-shadow-md" id="r-h">00</span>
+                                <span class="text-5xl md:text-7xl font-black text-white font-body-md tabular-nums block drop-shadow-md" id="r-h">00</span>
                                 <span class="text-xs md:text-sm uppercase text-white/50 mt-2 block font-semibold tracking-wider" data-i18n="prayer.hrs">Horas</span>
                             </div>
                             <span class="text-4xl md:text-6xl text-primary/40 -mt-6 font-light">:</span>
                             <div class="flex flex-col items-center">
-                                <span class="text-5xl md:text-7xl font-black text-white font-['Outfit'] block drop-shadow-md" id="r-m">00</span>
+                                <span class="text-5xl md:text-7xl font-black text-white font-body-md tabular-nums block drop-shadow-md" id="r-m">00</span>
                                 <span class="text-xs md:text-sm uppercase text-white/50 mt-2 block font-semibold tracking-wider" data-i18n="prayer.mins">Min</span>
                             </div>
                         </div>
@@ -159,7 +167,7 @@
             <!-- Placeholder Out of Season -->
             <div id="ramadan-placeholder" class="bg-white rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 p-12 text-center">
                 <span class="material-symbols-outlined text-6xl text-primary/40 mb-4">calendar_month</span>
-                <h3 class="text-2xl font-bold text-gray-800 mb-2 font-['Outfit']" data-i18n="ramadan.placeholder_title">El horario estará disponible pronto</h3>
+                <h3 class="text-2xl font-bold text-gray-800 mb-2 font-headline-sm" data-i18n="ramadan.placeholder_title">El horario estará disponible pronto</h3>
                 <p class="text-gray-500 max-w-lg mx-auto" data-i18n="ramadan.placeholder_desc">El calendario detallado de los 30 días aparecerá aquí de forma automática una vez que comience el mes bendito de Ramadán.</p>
             </div>
 
@@ -170,7 +178,7 @@
                 
                 <div class="overflow-x-auto p-4 md:p-8">
                     <table class="w-full text-center border-collapse">
-                        <thead class="font-['Outfit'] border-b-2 border-gray-100">
+                        <thead class="font-body-md border-b-2 border-gray-100">
                             <tr>
                                 <th class="py-5 px-4 font-bold text-gray-400 uppercase tracking-wider text-sm" data-i18n="ramadan.day">Día</th>
                                 <th class="py-5 px-4 font-bold text-gray-400 uppercase tracking-wider text-sm" data-i18n="ramadan.date">Fecha</th>
@@ -181,14 +189,14 @@
                                 <th class="py-5 px-4 font-bold text-gray-400 uppercase tracking-wider text-sm hidden sm:table-cell" data-i18n="ramadan.isha">Isha</th>
                             </tr>
                         </thead>
-                        <tbody id="ramadan-tbody" class="text-gray-700 divide-y divide-gray-50 font-['Outfit']">
+                        <tbody id="ramadan-tbody" class="text-gray-700 divide-y divide-gray-50 font-body-md tabular-nums">
                             <!-- Rows will be injected by JS -->
                         </tbody>
                     </table>
                 </div>
             </div>
             
-            <div class="mt-8 text-center text-sm text-gray-500 max-w-2xl mx-auto leading-relaxed">
+            <div class="mt-8 text-center text-sm text-gray-500 max-w-2xl mx-auto leading-relaxed font-legal">
                 <p data-i18n="ramadan.notice">* Los horarios son calculados según la posición del sol para Palma de Mallorca. Durante el mes de Ramadán es recomendable dejar un margen de precaución para el inicio y ruptura del ayuno.</p>
                 
                 <!-- MyNext Credits -->
@@ -203,7 +211,7 @@
     </main>
 
     <!-- Simple Footer -->
-    <footer class="bg-[#11261a] text-white/70 py-10 text-center text-sm border-t border-white/10 print:hidden">
+    <footer class="bg-[#11261a] text-white/70 py-10 text-center text-sm border-t border-white/10 print:hidden font-legal">
         <p>© 2024 Mezquita Arrahma. Todos los derechos reservados.</p>
     </footer>
 
@@ -249,7 +257,7 @@
             // 2. Extraer los datos reales de Mawaqit (mawaqit-data.json o main.js)
             let MAWAQIT_CALENDAR = [];
             try {
-                const resJson = await fetch('assets/mawaqit-data.json');
+                const resJson = await fetch('assets/mawaqit-data.json?t=' + Date.now());
                 if (resJson.ok) {
                     const jsonData = await resJson.json();
                     if (jsonData && jsonData.calendar) MAWAQIT_CALENDAR = jsonData.calendar;

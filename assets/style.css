@@ -1,5 +1,35 @@
+:root {
+    --font-display: 'Boska', 'IBM Plex Sans Arabic', 'Amiri', 'Noto Sans Bengali', serif;
+    --font-ui: 'Satoshi', 'IBM Plex Sans Arabic', 'Noto Sans Bengali', sans-serif;
+    --font-legal: 'IBM Plex Sans', 'IBM Plex Sans Arabic', 'Noto Sans Bengali', sans-serif;
+    --font-arabic: 'IBM Plex Sans Arabic', 'Amiri', sans-serif;
+    --font-quran: 'Amiri', 'IBM Plex Sans Arabic', serif;
+}
+
 body {
     scroll-behavior: smooth;
+    font-family: var(--font-ui);
+}
+
+/* Soporte multi-script: Árabe, Urdu y Bengalí mantienen nitidez arquitectónica */
+html[lang="ar"], html[lang="ar"] body,
+html[lang="ur"], html[lang="ur"] body {
+    font-family: var(--font-arabic);
+}
+
+html[lang="bn"], html[lang="bn"] body {
+    font-family: 'Satoshi', 'Noto Sans Bengali', sans-serif;
+}
+
+.font-legal, .font-tertiary {
+    font-family: var(--font-legal);
+}
+
+.time-el,
+#next-prayer-time-val,
+#countdown-container strong,
+#ramadan-countdown span[id^="r-"] {
+    font-variant-numeric: tabular-nums;
 }
 
 .glass-panel {
@@ -399,20 +429,19 @@ body {
     gap: 6px;
     padding: 8px 18px;
     border-radius: 999px;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-ui);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     white-space: nowrap;
     cursor: pointer;
-    border: 1.5px solid rgba(168, 124, 43, 0.25);
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(8px);
-    color: #4e4639;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1.5px solid rgba(28, 27, 24, 0.3);
+    background: #ffffff;
+    color: #2b2924;
+    transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 .sura-filter-btn:hover {
     border-color: #a87c2b;
@@ -442,6 +471,7 @@ body {
     }
 }
 .sura-card {
+    border-radius: 14px;
     animation: fadeInUp 0.35s ease forwards;
 }
 .sura-card.hiding {
@@ -456,7 +486,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-ui);
     font-weight: 800;
     font-size: 14px;
     flex-shrink: 0;
@@ -472,7 +502,7 @@ body {
     gap: 3px;
     padding: 3px 10px;
     border-radius: 999px;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-ui);
     font-size: 9px;
     font-weight: 700;
     text-transform: uppercase;
@@ -503,23 +533,21 @@ body {
    JUTBA SECTION & BENTO GRID (MYNEXT uipro-max / gpt-taste / motion-design)
    ========================================================================== */
 .jutba-card {
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1.5px solid rgba(168, 124, 43, 0.2);
-    border-radius: 22px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-                border-color 0.35s ease;
+    background: #ffffff;
+    border: 1.5px solid rgba(28, 27, 24, 0.38);
+    border-radius: 20px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), 
+                box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1), 
+                border-color 0.25s ease;
     position: relative;
     overflow: hidden;
 }
 
 .jutba-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 22px 45px rgba(168, 124, 43, 0.13), 0 6px 16px rgba(0, 0, 0, 0.04);
-    border-color: rgba(168, 124, 43, 0.5);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(28, 27, 24, 0.09);
+    border-color: rgba(28, 27, 24, 0.85);
 }
 
 .jutba-card::before {
@@ -545,7 +573,7 @@ body {
     gap: 6px;
     padding: 4px 12px;
     border-radius: 9999px;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-ui);
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -572,29 +600,33 @@ body {
 
 /* CTA button inside Bento card */
 .jutba-cta-btn {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-ui);
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
-    padding: 10px 22px;
+    letter-spacing: 0.08em;
+    padding: 9px 16px;
     border-radius: 9999px;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    gap: 6px;
+    transition: transform 0.16s ease-out, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     cursor: pointer;
-    background: rgba(168, 124, 43, 0.1);
-    color: #006233;
-    border: 1.5px solid rgba(168, 124, 43, 0.25);
+    background: #1c1b18;
+    color: #ffffff;
+    border: 1px solid #1c1b18;
 }
 
 .jutba-cta-btn:hover {
     background: #006233;
     color: #ffffff;
     border-color: #006233;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0, 98, 51, 0.28);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 98, 51, 0.25);
+}
+
+.jutba-cta-btn:active {
+    transform: scale(0.97);
 }
 
 .jutba-cta-btn .material-symbols-outlined {
@@ -645,7 +677,7 @@ body {
 }
 
 .arabic-hadith-box {
-    font-family: 'Amiri', 'Cairo', serif;
+    font-family: var(--font-quran);
     line-height: 2.2;
     background: rgba(168, 124, 43, 0.05);
     border-left: 4px solid #a87c2b;
@@ -670,8 +702,8 @@ body {
         border-radius: 18px;
     }
     .jutba-cta-btn {
-        padding: 12px 18px;
-        font-size: 11px;
+        padding: 9px 15px;
+        font-size: 10.5px;
     }
     .arabic-hadith-box {
         padding: 12px 14px;

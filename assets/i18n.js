@@ -18,6 +18,15 @@ const translations = {
         'nav.support': 'Apoya la Mezquita',
         'nav.ramadan': 'Ramadán',
         'nav.khutba': 'Jutba del Viernes',
+
+        // Classes
+        'classes.eyebrow': 'Fines de semana',
+        'classes.title': 'Clases de Corán e Islam',
+        'classes.desc': 'Espacio abierto de aprendizaje del Corán y fundamentos del Islam para nuestra comunidad.',
+        'classes.saturday': 'Sábados',
+        'classes.sunday': 'Domingos',
+        'classes.duration': '2 h',
+        'classes.location': 'Presencial en la Mezquita Arrahma · Palma de Mallorca',
         
         // Hero 1
         'hero.title': 'Mezquita Arrahma',
@@ -259,6 +268,15 @@ const translations = {
         'nav.support': 'ادعم المسجد',
         'nav.ramadan': 'رمضان',
         'nav.khutba': 'خطبة الجمعة',
+
+        // Classes
+        'classes.eyebrow': 'نهاية الأسبوع',
+        'classes.title': 'دروس القرآن والإسلام',
+        'classes.desc': 'فضاء مفتوح لتعلم القرآن الكريم وأساسيات الإسلام لأفراد مجتمعنا.',
+        'classes.saturday': 'السبت',
+        'classes.sunday': 'الأحد',
+        'classes.duration': 'ساعتان',
+        'classes.location': 'حضوري في مسجد الرحمة · بالما دي مايوركا',
         
         // Hero 1
         'hero.title': 'المركز الإسلامي الرحمة',
@@ -500,6 +518,15 @@ const translations = {
         'nav.support': 'Soutenir la Mosquée',
         'nav.ramadan': 'Ramadan',
         'nav.khutba': 'Khoutba du Vendredi',
+
+        // Classes
+        'classes.eyebrow': 'Week-end',
+        'classes.title': 'Cours de Coran et d’Islam',
+        'classes.desc': 'Espace ouvert d’apprentissage du Coran et des bases de l’Islam pour notre communauté.',
+        'classes.saturday': 'Samedis',
+        'classes.sunday': 'Dimanches',
+        'classes.duration': '2 h',
+        'classes.location': 'En présentiel à la Mosquée Arrahma · Palma de Majorque',
         
         // Hero 1
         'hero.title': 'Mosquée Arrahma',
@@ -741,6 +768,15 @@ const translations = {
         'nav.support': 'Support Mosque',
         'nav.ramadan': 'Ramadan',
         'nav.khutba': 'Friday Khutbah',
+
+        // Classes
+        'classes.eyebrow': 'Weekends',
+        'classes.title': 'Quran & Islam Classes',
+        'classes.desc': 'Open space for learning the Quran and the fundamentals of Islam for our community.',
+        'classes.saturday': 'Saturdays',
+        'classes.sunday': 'Sundays',
+        'classes.duration': '2 hrs',
+        'classes.location': 'In person at Mezquita Arrahma · Palma de Mallorca',
         
         // Hero 1
         'hero.title': 'Arrahma Mosque',
@@ -982,6 +1018,15 @@ const translations = {
         'nav.support': 'মসজিদকে সাহায্য',
         'nav.ramadan': 'রমজান',
         'nav.khutba': 'জুমার খুতবা',
+
+        // Classes
+        'classes.eyebrow': 'সপ্তাহান্ত',
+        'classes.title': 'কুরআন ও ইসলাম শিক্ষা ক্লাস',
+        'classes.desc': 'আমাদের সম্প্রদায়ের জন্য কুরআন ও ইসলামের মৌলিক শিক্ষা গ্রহণের উন্মুক্ত আসর।',
+        'classes.saturday': 'শনিবার',
+        'classes.sunday': 'রবিবার',
+        'classes.duration': '২ ঘণ্টা',
+        'classes.location': 'সরাসরি আররাহমা মসজিদে · পালমা দে মায়োর্কা',
         
         // Hero 1
         'hero.title': 'আর-রাহমাহ মসজিদ',
@@ -1223,6 +1268,15 @@ const translations = {
         'nav.support': 'مسجد کا تعاون',
         'nav.ramadan': 'رمضان',
         'nav.khutba': 'جمعہ کا خطبہ',
+
+        // Classes
+        'classes.eyebrow': 'ہفتہ وار تعطیلات',
+        'classes.title': 'قرآن اور اسلام کی کلاسیں',
+        'classes.desc': 'ہماری کمیونٹی کے لیے قرآن مجید اور اسلام کی بنیادی باتیں سیکھنے کا کھلا ماحول۔',
+        'classes.saturday': 'ہفتہ',
+        'classes.sunday': 'اتوار',
+        'classes.duration': '2 گھنٹے',
+        'classes.location': 'مسجد الرحمہ میں بالمشافہ · پالما دے مایورکا',
         
         // Hero 1
         'hero.title': 'مسجد الرحمہ',

@@ -75,22 +75,27 @@
     <link rel="icon" type="image/png" href="assets/logo_header.png" />
 
     <!-- Performance Optimization: Preconnect -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
 
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@2,1&amp;display=swap" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@2,1&amp;display=swap" />
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400..800;1,400..800&amp;family=Amiri:ital,wght@0,400;0,700;1,400;1,700&amp;family=Cairo:wght@300..700&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap"
         rel="stylesheet" />
     <script src="assets/i18n.js"></script>
     <script>
         if (history.scrollRestoration) {
             history.scrollRestoration = 'manual';
         }
+        // Bloquear scroll mientras se muestra el loader inicial
+        document.documentElement.classList.add('is-loading');
 
     </script>
     <script id="tailwind-config">
@@ -164,13 +169,18 @@
                         "margin-mobile": "16px"
                     },
                     "fontFamily": {
-                        "body-md": ["Outfit", "Cairo", "sans-serif"],
-                        "headline-md": ["Playfair Display", "Amiri", "serif"],
-                        "label-caps": ["Outfit", "Cairo", "sans-serif"],
-                        "headline-sm": ["Playfair Display", "Amiri", "serif"],
-                        "display-lg-mobile": ["Playfair Display", "Amiri", "serif"],
-                        "body-lg": ["Outfit", "Cairo", "sans-serif"],
-                        "display-lg": ["Playfair Display", "Amiri", "serif"]
+                        "sans": ["Satoshi", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "body-md": ["Satoshi", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "headline-md": ["Boska", "IBM Plex Sans Arabic", "Amiri", "Noto Sans Bengali", "serif"],
+                        "label-caps": ["Satoshi", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "headline-sm": ["Boska", "IBM Plex Sans Arabic", "Amiri", "Noto Sans Bengali", "serif"],
+                        "display-lg-mobile": ["Boska", "IBM Plex Sans Arabic", "Amiri", "Noto Sans Bengali", "serif"],
+                        "body-lg": ["Satoshi", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "display-lg": ["Boska", "IBM Plex Sans Arabic", "Amiri", "Noto Sans Bengali", "serif"],
+                        "legal": ["IBM Plex Sans", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "tertiary": ["IBM Plex Sans", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "arabic": ["IBM Plex Sans Arabic", "Amiri", "sans-serif"],
+                        "quran": ["Amiri", "IBM Plex Sans Arabic", "serif"]
                     },
                     "fontSize": {
                         "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
@@ -185,7 +195,18 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/style.css?v=2.7">
+    <style>
+        html.is-loading, html.is-loading body { overflow: hidden !important; overscroll-behavior: none; touch-action: none; }
+        html.is-loading body { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; }
+        #page-loader { touch-action: none; overscroll-behavior: none; }
+        /* Hero: altura estable en móvil (no salta con la barra de Safari) y capas en GPU */
+        .hero-sticky { height: calc(100vh - 72px); height: calc(100svh - 72px); }
+        #hero-horizontal-track { backface-visibility: hidden; transform: translate3d(0,0,0); }
+        #hero-horizontal-track img, #hero-horizontal-track video { backface-visibility: hidden; transform: translateZ(0); }
+        #btn-hero-horarios, #btn-hero-quran { transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms ease-out, box-shadow 160ms ease-out; }
+        @media (prefers-reduced-motion: reduce) { #btn-hero-horarios, #btn-hero-quran { transition: opacity 200ms ease; } }
+    </style>
 </head>
 
 <body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
@@ -200,7 +221,7 @@
     <div id="page-loader"
         class="fixed inset-0 z-[99999] bg-[#eae8e3] flex items-center justify-center transition-opacity duration-300">
         <div class="loader flex flex-col items-center justify-center gap-4">
-            <h2 class="text-primary font-['Outfit'] text-2xl md:text-3xl font-black tracking-[0.2em] uppercase animate-pulse" data-i18n="nav.brand_name">Mezquita Ar-Rahma</h2>
+            <h2 class="text-primary font-headline-md text-2xl md:text-3xl font-bold tracking-[0.14em] uppercase animate-pulse" data-i18n="nav.brand_name">Mezquita Ar-Rahma</h2>
             <div class="w-16 h-1 bg-primary/20 rounded-full overflow-hidden">
                 <div class="w-1/2 h-full bg-primary rounded-full animate-[shimmer_1s_infinite]"></div>
             </div>
@@ -211,7 +232,7 @@
         <div class="flex justify-between items-center px-6 md:px-12 py-3 w-full">
             <!-- Brand -->
             <a class="flex items-center gap-2 group cursor-pointer" href="javascript:void(0)"
-                onclick="window.scrollTo(0,0); window.location.reload();">
+                onclick="try{sessionStorage.removeItem('arrahma:scroll:/')}catch(e){}; window.scrollTo(0,0); window.location.reload();">
                     <picture>
                         <source srcset="assets/logo_header.webp" type="image/webp" />
                         <img alt="Arrahma Logo" width="512" height="160"
@@ -237,8 +258,8 @@
             </nav>
             <!-- Actions -->
             <div class="flex items-center gap-6">
-                <!-- Language Dropdown -->
-                <div class="relative lang-selector-wrapper">
+                <!-- Language Dropdown (Desktop only; mobile uses selector inside #mobile-menu) -->
+                <div class="hidden md:block relative lang-selector-wrapper">
                     <button aria-label="Cambiar idioma / Select language" aria-expanded="false"
                         class="lang-dropdown-btn flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/5 hover:bg-white/15 hover:scale-105 transition-all duration-300 border border-white/10 text-white font-medium text-xs">
                         <img class="current-lang-flag rounded-[2px] shadow-sm" src="https://flagcdn.com/w20/es.png" srcset="https://flagcdn.com/w40/es.png 2x" width="18" height="12" alt="Español">
@@ -279,8 +300,8 @@
                 </a>
                 <!-- Mobile Menu Toggle -->
                 <button aria-label="Abrir menú" aria-expanded="false"
-                    class="md:hidden text-white p-3 hover:scale-110 transition-transform" id="mobile-menu-btn">
-                    <span class="material-symbols-outlined text-[28px]">menu</span>
+                    class="md:hidden text-[#E5383B] hover:text-[#ff4d50] p-2.5 active:scale-95 transition-all duration-150" id="mobile-menu-btn">
+                    <span class="material-symbols-outlined text-[30px]">menu</span>
                 </button>
             </div>
         </div>
@@ -365,7 +386,7 @@
         <!-- Hero Horizontal Scroll Container -->
         <div id="hero-scroll-container" class="relative h-[400vh] md:h-[300vh]">
 
-            <div class="sticky top-[72px] h-[calc(100vh-72px)] w-full overflow-hidden bg-black" dir="ltr">
+            <div class="hero-sticky sticky top-[72px] w-full overflow-hidden bg-black" dir="ltr">
 
                 <!-- The Horizontal Track -->
                 <div id="hero-horizontal-track" class="flex w-max h-full will-change-transform" dir="ltr">
@@ -376,7 +397,7 @@
                         id="inicio-mobile">
                         <picture class="absolute inset-0 w-full h-full z-0">
                             <source srcset="assets/hero_1_movil.webp" type="image/webp" />
-                            <img src="assets/hero_1.jpg" alt="Mezquita Arrahma" class="w-full h-full object-cover" />
+                            <img src="assets/hero_1.jpg" alt="Mezquita Arrahma" class="w-full h-full object-cover" fetchpriority="high" decoding="async" />
                         </picture>
                         <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/80 z-0 pointer-events-none"></div>
                     </section>
@@ -400,7 +421,7 @@
                         class="w-screen h-full relative flex-shrink-0 flex justify-center items-center overflow-hidden bg-black py-0">
                         <picture>
                             <source srcset="assets/quran_4k.webp" type="image/webp" />
-                            <img alt="Mezquita Arrahma - Corán" width="1024" height="1024" loading="lazy"
+                            <img alt="Mezquita Arrahma - Corán" width="1024" height="1024" loading="eager" decoding="async"
                                 class="absolute inset-0 w-full h-full object-cover object-center z-0" src="assets/quran_4k.jpg" />
                         </picture>
                         <div
@@ -413,7 +434,7 @@
                         class="w-screen h-full relative flex-shrink-0 flex justify-center items-center overflow-hidden bg-black py-0">
                         <picture>
                             <source srcset="assets/extra_3835.webp" type="image/webp" />
-                            <img alt="Mezquita Arrahma - Comunidad" width="1024" height="1024" loading="lazy"
+                            <img alt="Mezquita Arrahma - Comunidad" width="1024" height="1024" loading="eager" decoding="async"
                                 class="absolute inset-0 w-full h-full object-cover object-center z-0" src="assets/extra_3835.webp" />
                         </picture>
                         <div
@@ -480,20 +501,20 @@
                     <div>
                         <div class="inline-flex items-center gap-2 mb-3">
                             <span class="w-6 h-[2px] bg-primary rounded-full"></span>
-                            <span class="font-['Outfit'] text-xs font-bold text-primary uppercase tracking-widest" data-i18n="prayer.synced">Sincronizado con Mawaqit</span>
+                            <span class="font-body-md text-xs font-bold text-primary uppercase tracking-widest" data-i18n="prayer.synced">Sincronizado con Mawaqit</span>
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         </div>
-                        <h2 class="font-['Outfit'] uppercase font-extrabold tracking-tight text-4xl md:text-5xl lg:text-6xl text-on-surface" data-i18n="prayer.title">Horarios de Oración</h2>
-                        <p class="text-on-surface-variant font-medium mt-2 text-sm md:text-base" id="today-date-label"></p>
+                        <h2 class="font-headline-md font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-on-surface" style="text-wrap: balance;" data-i18n="prayer.title">Horarios de Oración</h2>
+                        <p class="font-legal text-on-surface-variant font-medium mt-2 text-sm md:text-base" id="today-date-label"></p>
                     </div>
                     <!-- Right: Compact Next Prayer + Countdown -->
                     <div class="flex-shrink-0 w-full md:w-auto">
                         <div class="glass-panel rounded-2xl px-6 py-5 flex flex-col sm:flex-row md:flex-col items-center gap-4 border border-primary/30 shadow-[0_8px_30px_rgba(168,124,43,0.12)] bg-white/75 backdrop-blur-md relative overflow-hidden">
                             <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#a87c2b] via-[#fbca1f] to-[#a87c2b]"></div>
                             <div class="text-center">
-                                <p class="font-['Outfit'] text-xs font-bold text-primary uppercase tracking-widest mb-1" data-i18n="prayer.next">Próxima Oración</p>
-                                <h3 id="next-prayer-name" class="font-['Outfit'] text-3xl md:text-4xl text-on-surface font-black tracking-tight uppercase">Isha</h3>
-                                <div id="next-prayer-time-val" class="text-2xl font-bold text-primary mt-0.5">22:51</div>
+                                <p class="font-body-md text-xs font-bold text-primary uppercase tracking-widest mb-1" data-i18n="prayer.next">Próxima Oración</p>
+                                <h3 id="next-prayer-name" class="font-headline-sm text-3xl md:text-4xl text-on-surface font-bold tracking-tight">Isha</h3>
+                                <div id="next-prayer-time-val" class="font-body-md text-2xl font-bold text-primary mt-0.5 tabular-nums">22:51</div>
                             </div>
                             <div id="countdown-container" class="flex items-center gap-2">
                                 <div class="timer-glass-box rounded-xl px-3 py-2 flex flex-col items-center justify-center min-w-[52px] bg-primary/10 border border-primary/20">
@@ -527,8 +548,8 @@
                                 ● Ahora
                             </div>
                             <span class="material-symbols-outlined text-primary/70 mb-3 text-4xl md:text-5xl icon-el transition-colors">wb_twilight</span>
-                            <h4 class="font-['Outfit'] text-base md:text-lg font-bold uppercase tracking-wide text-on-surface mb-2 name-el" data-i18n="prayer.fajr">Fajr</h4>
-                            <span class="font-['Outfit'] text-2xl md:text-3xl font-black text-on-surface time-el">05:46</span>
+                            <h4 class="font-body-md text-base md:text-lg font-bold uppercase tracking-wide text-on-surface mb-2 name-el" data-i18n="prayer.fajr">Fajr</h4>
+                            <span class="font-body-md text-2xl md:text-3xl font-black text-on-surface time-el">05:46</span>
                             <div class="prayer-progress hidden mt-3 w-full">
                                 <div class="h-1 bg-white/30 rounded-full overflow-hidden">
                                     <div class="prayer-progress-bar h-full bg-white rounded-full transition-all duration-1000" style="width:0%"></div>
@@ -546,8 +567,8 @@
                                 ● Ahora
                             </div>
                             <span class="material-symbols-outlined text-primary/70 mb-3 text-4xl md:text-5xl icon-el transition-colors">light_mode</span>
-                            <h4 class="font-['Outfit'] text-base md:text-lg font-bold uppercase tracking-wide text-on-surface mb-2 name-el" data-i18n="prayer.dhuhr">Dhuhr</h4>
-                            <span class="font-['Outfit'] text-2xl md:text-3xl font-black text-on-surface time-el">13:48</span>
+                            <h4 class="font-body-md text-base md:text-lg font-bold uppercase tracking-wide text-on-surface mb-2 name-el" data-i18n="prayer.dhuhr">Dhuhr</h4>
+                            <span class="font-body-md text-2xl md:text-3xl font-black text-on-surface time-el">13:48</span>
                             <div class="prayer-progress hidden mt-3 w-full">
                                 <div class="h-1 bg-white/30 rounded-full overflow-hidden">
                                     <div class="prayer-progress-bar h-full bg-white rounded-full transition-all duration-1000" style="width:0%"></div>
@@ -565,8 +586,8 @@
                                 ● Ahora
                             </div>
                             <span class="material-symbols-outlined text-primary/70 mb-3 text-4xl md:text-5xl icon-el transition-colors">wb_sunny</span>
-                            <h4 class="font-['Outfit'] text-base md:text-lg font-bold uppercase tracking-wide text-on-surface mb-2 name-el" data-i18n="prayer.asr">Asr</h4>
-                            <span class="font-['Outfit'] text-2xl md:text-3xl font-black text-on-surface time-el">17:27</span>
+                            <h4 class="font-body-md text-base md:text-lg font-bold uppercase tracking-wide text-on-surface mb-2 name-el" data-i18n="prayer.asr">Asr</h4>
+                            <span class="font-body-md text-2xl md:text-3xl font-black text-on-surface time-el">17:27</span>
                             <div class="prayer-progress hidden mt-3 w-full">
                                 <div class="h-1 bg-white/30 rounded-full overflow-hidden">
                                     <div class="prayer-progress-bar h-full bg-white rounded-full transition-all duration-1000" style="width:0%"></div>
@@ -584,8 +605,8 @@
                                 ● Ahora
                             </div>
                             <span class="material-symbols-outlined text-primary/70 mb-3 text-4xl md:text-5xl icon-el transition-colors">bedtime</span>
-                            <h4 class="font-['Outfit'] text-base md:text-lg font-bold uppercase tracking-wide text-on-surface mb-2 name-el" data-i18n="prayer.maghrib">Maghrib</h4>
-                            <span class="font-['Outfit'] text-2xl md:text-3xl font-black text-on-surface time-el">20:16</span>
+                            <h4 class="font-body-md text-base md:text-lg font-bold uppercase tracking-wide text-on-surface mb-2 name-el" data-i18n="prayer.maghrib">Maghrib</h4>
+                            <span class="font-body-md text-2xl md:text-3xl font-black text-on-surface time-el">20:16</span>
                             <div class="prayer-progress hidden mt-3 w-full">
                                 <div class="h-1 bg-white/30 rounded-full overflow-hidden">
                                     <div class="prayer-progress-bar h-full bg-white rounded-full transition-all duration-1000" style="width:0%"></div>
@@ -603,8 +624,8 @@
                                 ● Ahora
                             </div>
                             <span class="material-symbols-outlined text-primary/70 mb-3 text-4xl md:text-5xl icon-el transition-colors">dark_mode</span>
-                            <h4 class="font-['Outfit'] text-base md:text-lg font-bold uppercase tracking-wide text-on-surface mb-2 name-el" data-i18n="prayer.isha">Isha</h4>
-                            <span class="font-['Outfit'] text-2xl md:text-3xl font-black text-on-surface time-el">21:44</span>
+                            <h4 class="font-body-md text-base md:text-lg font-bold uppercase tracking-wide text-on-surface mb-2 name-el" data-i18n="prayer.isha">Isha</h4>
+                            <span class="font-body-md text-2xl md:text-3xl font-black text-on-surface time-el">21:44</span>
                             <div class="prayer-progress hidden mt-3 w-full">
                                 <div class="h-1 bg-white/30 rounded-full overflow-hidden">
                                     <div class="prayer-progress-bar h-full bg-white rounded-full transition-all duration-1000" style="width:0%"></div>
@@ -615,23 +636,18 @@
                     </div>
                 </div>
 
-                <!-- Action Buttons -->
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-3 mt-8 mb-2">
+                <!-- Action Buttons (Compact & Tactile) -->
+                <div class="flex flex-wrap justify-center items-center gap-2.5 sm:gap-3.5 mt-7 mb-2">
                     <a href="https://quran.com/es" target="_blank" rel="noopener noreferrer" 
-                       class="group relative flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-amber-700 via-amber-600 to-yellow-600 hover:from-amber-600 hover:to-yellow-500 text-white font-['Outfit'] font-bold text-[12px] md:text-[13px] uppercase tracking-wider rounded-xl overflow-hidden transition-all duration-300 shadow-[0_4px_20px_rgba(180,120,20,0.3)] hover:shadow-xl hover:-translate-y-0.5 border border-amber-500/30 w-full sm:w-auto">
-                        <span class="relative z-10 flex items-center gap-2">
-                            <span data-i18n="hero.quran">Leer y Escuchar el Corán</span>
-                            <span class="material-symbols-outlined text-[18px]">menu_book</span>
-                        </span>
+                       class="group inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#966d24] hover:bg-[#7d5a1c] text-white font-body-md font-bold text-[11px] sm:text-xs uppercase tracking-wider rounded-full transition-all duration-200 shadow-[0_6px_18px_rgba(150,109,36,0.28)] hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.97] border border-[#fbca1f]/45 w-auto">
+                        <span class="material-symbols-outlined text-[17px]">menu_book</span>
+                        <span data-i18n="hero.quran">Leer y Escuchar el Corán</span>
                     </a>
                     
                     <a href="assets/horario-mensual.html" target="_blank" rel="noopener noreferrer"
-                        class="relative cursor-pointer py-3.5 px-6 text-center font-['Outfit'] inline-flex justify-center items-center gap-2 text-[12px] md:text-[13px] font-bold uppercase text-primary border-2 border-primary/40 hover:border-primary/80 hover:bg-primary/5 rounded-xl border-solid transition-all duration-300 ease-in-out group outline-offset-4 focus:outline focus:outline-2 focus:outline-primary focus:outline-offset-4 overflow-hidden w-full sm:w-auto tracking-wider bg-white/60 backdrop-blur-md">
-                        <span class="relative z-20 flex items-center gap-2">
-                            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
-                            <span data-i18n="prayer.download_monthly">Descargar horario del mes</span>
-                            <span class="text-[10px] font-bold bg-primary/10 text-primary px-1.5 py-0.5 rounded uppercase tracking-wider">PDF</span>
-                        </span>
+                        class="cursor-pointer py-2.5 px-5 text-center font-body-md inline-flex justify-center items-center gap-2 text-[11px] sm:text-xs font-bold uppercase text-[#1c1b18] border-[1.5px] border-[#1c1b18]/35 hover:border-[#1c1b18] hover:bg-white rounded-full transition-all duration-200 active:scale-[0.97] w-auto tracking-wider bg-white/95 shadow-[0_4px_12px_rgba(0,0,0,0.06)]">
+                        <span class="material-symbols-outlined text-[17px] text-primary">calendar_month</span>
+                        <span data-i18n="prayer.download_monthly">Descargar horario del mes</span>
                     </a>
                 </div>
 
@@ -643,7 +659,7 @@
                         <div class="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center">
                             <span class="material-symbols-outlined text-xl text-primary">menu_book</span>
                         </div>
-                        <h3 class="font-['Outfit'] text-2xl md:text-3xl font-black text-on-surface uppercase tracking-tight" data-i18n="quran.section_title">Suras del Corán</h3>
+                        <h3 class="font-headline-sm text-2xl md:text-3xl font-bold text-on-surface tracking-tight" data-i18n="quran.section_title">Suras del Corán</h3>
                     </div>
 
                     <!-- Filter Tabs -->
@@ -675,7 +691,7 @@
 
                         <!-- 1. Al-Fatiha -->
                         <a href="https://quran.com/es/1" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="essential">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">1</div>
@@ -697,7 +713,7 @@
 
                         <!-- 2. Al-Baqarah -->
                         <a href="https://quran.com/es/2" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="essential,ramadan">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">2</div>
@@ -720,7 +736,7 @@
 
                         <!-- 36. Ya-Sin -->
                         <a href="https://quran.com/es/36" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="essential,ramadan">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">36</div>
@@ -743,7 +759,7 @@
 
                         <!-- 67. Al-Mulk -->
                         <a href="https://quran.com/es/67" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="essential">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">67</div>
@@ -765,7 +781,7 @@
 
                         <!-- 18. Al-Kahf -->
                         <a href="https://quran.com/es/18" target="_blank" rel="noopener noreferrer" id="sura-kahf-card"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="essential,friday">
                             <div id="kahf-badge" class="hidden absolute top-0 right-0 bg-[#fbca1f] text-black text-[10px] font-bold px-3 py-1 rounded-bl-lg uppercase tracking-wider shadow-sm" data-i18n="quran.s5_badge">
                                 Recomendado Hoy
@@ -791,7 +807,7 @@
 
                         <!-- 55. Ar-Rahman -->
                         <a href="https://quran.com/es/55" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="essential">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">55</div>
@@ -813,7 +829,7 @@
 
                         <!-- 56. Al-Waqi'ah -->
                         <a href="https://quran.com/es/56" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="essential">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">56</div>
@@ -835,7 +851,7 @@
 
                         <!-- 62. Al-Jumu'ah -->
                         <a href="https://quran.com/es/62" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="friday">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">62</div>
@@ -857,7 +873,7 @@
 
                         <!-- 63. Al-Munafiqun -->
                         <a href="https://quran.com/es/63" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="friday">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">63</div>
@@ -879,7 +895,7 @@
 
                         <!-- 97. Al-Qadr -->
                         <a href="https://quran.com/es/97" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="ramadan">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">97</div>
@@ -901,7 +917,7 @@
 
                         <!-- 44. Ad-Dukhan -->
                         <a href="https://quran.com/es/44" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="ramadan">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">44</div>
@@ -923,7 +939,7 @@
 
                         <!-- 112. Al-Ikhlas -->
                         <a href="https://quran.com/es/112" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="protection">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">112</div>
@@ -945,7 +961,7 @@
 
                         <!-- 113. Al-Falaq -->
                         <a href="https://quran.com/es/113" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="protection">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">113</div>
@@ -967,7 +983,7 @@
 
                         <!-- 114. An-Nas -->
                         <a href="https://quran.com/es/114" target="_blank" rel="noopener noreferrer"
-                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-primary/10 hover:border-primary/40 bg-white/50 relative overflow-hidden"
+                           class="sura-card group rounded-xl p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border-[1.5px] border-[#1c1b18]/40 hover:border-[#1c1b18] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] relative overflow-hidden"
                            data-categories="protection">
                             <div class="flex items-center gap-3">
                                 <div class="sura-number">114</div>
@@ -991,9 +1007,9 @@
 
                     <!-- View More Button (to prevent long scroll page) -->
                     <div class="flex justify-center mt-8" id="view-more-suras-container">
-                        <button id="view-more-suras-btn" class="bg-[#e9c176]/10 hover:bg-[#e9c176]/25 text-[#e9c176] border border-[#e9c176]/30 px-6 py-3 rounded-full font-body-md text-sm font-semibold tracking-wide transition-colors flex items-center gap-2">
+                        <button id="view-more-suras-btn" type="button" class="bg-[#1c1b18] hover:bg-[#2f2d28] text-white border border-black px-6 py-2.5 rounded-full font-body-md text-xs font-bold uppercase tracking-wider shadow-[0_6px_18px_rgba(0,0,0,0.16)] active:scale-[0.97] transition-all duration-200 flex items-center gap-2">
                             <span data-i18n="quran.view_more">Ver más Suras</span>
-                            <span class="material-symbols-outlined text-sm">expand_more</span>
+                            <span class="material-symbols-outlined text-base text-[#fbca1f]">expand_more</span>
                         </button>
                     </div>
                 </div>
@@ -1027,7 +1043,7 @@
         <!-- ========================================== -->
         <!-- LA JUTBA DEL VIERNES (MYNEXT Bento Grid)   -->
         <!-- ========================================== -->
-        <section class="py-section-gap snap-start scroll-mt-[72px] relative overflow-hidden" id="jutba" style="background: linear-gradient(180deg, #fcfbf8 0%, #f7f3ec 50%, #f2ede4 100%);">
+        <section class="py-14 md:py-20 snap-start scroll-mt-[72px] relative overflow-hidden" id="jutba" style="background: linear-gradient(180deg, #fcfbf8 0%, #f7f3ec 50%, #f2ede4 100%);">
             
             <!-- Subtle decorative background element -->
             <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
@@ -1040,9 +1056,9 @@
                     <div>
                         <div class="inline-flex items-center gap-2 mb-3">
                             <span class="w-6 h-[2px] bg-[#a87c2b] rounded-full"></span>
-                            <span class="font-['Outfit'] text-xs md:text-sm font-bold text-[#a87c2b] uppercase tracking-widest" data-i18n="khutba.eyebrow">Orientación y Sermones del Imán</span>
+                            <span class="font-body-md text-xs md:text-sm font-bold text-[#a87c2b] uppercase tracking-widest" data-i18n="khutba.eyebrow">Orientación y Sermones del Imán</span>
                         </div>
-                        <h2 class="font-['Outfit'] text-3xl md:text-5xl lg:text-6xl text-on-surface font-black uppercase tracking-tighter" data-i18n="khutba.title">Enseñanzas de la Jutba</h2>
+                        <h2 class="font-headline-md text-3xl md:text-5xl lg:text-6xl text-on-surface font-bold tracking-tight" style="text-wrap: balance;" data-i18n="khutba.title">Enseñanzas de la Jutba</h2>
                         <p class="font-body-md text-base md:text-lg text-on-surface-variant max-w-2xl mt-3 leading-relaxed" style="text-wrap: balance;" data-i18n="khutba.subtitle">
                             Reflexiones, respuestas a dudas religiosas y enseñanzas prácticas que el Imán Yusuf comparte los viernes con nuestra comunidad.
                         </p>
@@ -1069,41 +1085,31 @@
                 </div>
 
                 <!-- Horizontal Carousel Track -->
-                <div id="jutba-carousel-track" class="flex items-stretch gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 pt-2 no-scrollbar" style="scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
+                <div id="jutba-carousel-track" class="flex items-stretch gap-5 md:gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 pt-2 px-1 no-scrollbar" style="scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
                     
                     <!-- Card 1: Pregunta 8003 - Istinyah y Oración -->
-                    <div class="jutba-card p-6 md:p-8 flex flex-col justify-between flex-shrink-0 w-[88vw] sm:w-[480px] md:w-[450px] lg:w-[470px] snap-center min-h-[440px]">
+                    <div class="jutba-card p-5 sm:p-6 md:p-7 flex flex-col justify-between flex-shrink-0 w-[84vw] sm:w-[360px] md:w-[380px] lg:w-[390px] snap-center">
                         <div>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                                 <span class="jutba-badge jutba-badge-fiqh">
                                     <span class="material-symbols-outlined text-xs">water_drop</span>
                                     <span data-i18n="khutba.badge_fiqh">Fiqh y Pureza</span>
                                 </span>
-                                <span class="text-xs font-semibold text-on-surface-variant tracking-wider uppercase" data-i18n="khutba.c2_tag">Jutba 2 • Pregunta 8003</span>
+                                <span class="text-[11px] font-semibold text-on-surface-variant/80 tracking-wider uppercase" data-i18n="khutba.c2_tag">Jutba 2 • Pregunta 8003</span>
                             </div>
 
-                            <h3 class="font-['Outfit'] text-xl sm:text-2xl font-black text-on-surface tracking-tight mb-2" data-i18n="khutba.c2_title">
+                            <h3 class="font-body-md text-lg sm:text-xl font-bold text-on-surface tracking-tight leading-snug mb-2.5" data-i18n="khutba.c2_title">
                                 Purificación fuera de casa y la Oración a tiempo
                             </h3>
-                            <p class="text-xs md:text-sm font-semibold text-[#a87c2b] uppercase tracking-wide mb-4" data-i18n="khutba.c2_sub">
-                                ¿Cómo actuar en el colegio o empleo si no dispones de agua para Istinyah?
-                            </p>
 
-                            <!-- Question Quote Box -->
-                            <div class="bg-primary/5 rounded-xl p-4 mb-4 border-l-4 border-primary rtl:border-l-0 rtl:border-r-4">
-                                <p class="text-xs md:text-sm italic text-on-surface-variant leading-relaxed line-clamp-3" data-i18n="khutba.c2_quote">
-                                    «Normalmente paso la mayor parte del día en el colegio y tengo que ir al baño. Ya que no puedo ir hasta mi casa para hacer istinyah, ¿debo hacer el wudú y rezar o debo perderme la oración y recuperarla más tarde?»
-                                </p>
-                            </div>
-
-                            <p class="text-sm text-on-surface-variant leading-relaxed mb-4 line-clamp-3" data-i18n="khutba.c2_desc">
+                            <p class="text-sm text-on-surface-variant leading-relaxed mb-5 line-clamp-2" data-i18n="khutba.c2_desc">
                                 La duda de un creyente que pasa el día fuera: ¿debe hacer wudú y rezar o retrasar el rezo? La explicación del Sheij Ibn 'Uzaimin sobre el Istimyár y la estricta obligación de rezar a su hora.
                             </p>
                         </div>
 
-                        <div class="pt-4 border-t border-primary/10 flex items-center justify-between gap-3 mt-auto">
-                            <span class="text-xs text-on-surface-variant/70" data-i18n="khutba.c2_ref">Ash-Sharh Al Mumti' 1/103</span>
-                            <button type="button" class="jutba-cta-btn jutba-open-btn justify-center" data-jutba="2">
+                        <div class="pt-4 border-t border-black/10 flex items-center justify-between gap-3 mt-auto">
+                            <span class="text-[11px] text-on-surface-variant/75 font-medium truncate" data-i18n="khutba.c2_ref">Ash-Sharh Al Mumti' 1/103</span>
+                            <button type="button" class="jutba-cta-btn jutba-open-btn shrink-0 whitespace-nowrap" data-jutba="2">
                                 <span data-i18n="khutba.btn_read">Leer Jutba Completa</span>
                                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
                             </button>
@@ -1111,39 +1117,28 @@
                     </div>
 
                     <!-- Card 2: Jutba 1 - Al-I'tisam y la Unión de la Comunidad -->
-                    <div class="jutba-card p-6 md:p-8 flex flex-col justify-between flex-shrink-0 w-[88vw] sm:w-[480px] md:w-[450px] lg:w-[470px] snap-center min-h-[440px]">
+                    <div class="jutba-card p-5 sm:p-6 md:p-7 flex flex-col justify-between flex-shrink-0 w-[84vw] sm:w-[360px] md:w-[380px] lg:w-[390px] snap-center">
                         <div>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                                 <span class="jutba-badge jutba-badge-unity">
                                     <span class="material-symbols-outlined text-xs">diversity_3</span>
                                     <span data-i18n="khutba.badge_unity">Unidad y Sunnah</span>
                                 </span>
-                                <span class="text-xs font-semibold text-on-surface-variant tracking-wider uppercase" data-i18n="khutba.c1_tag">Jutba 1 • Al-I'tisam</span>
+                                <span class="text-[11px] font-semibold text-on-surface-variant/80 tracking-wider uppercase" data-i18n="khutba.c1_tag">Jutba 1 • Al-I'tisam</span>
                             </div>
 
-                            <h3 class="font-['Outfit'] text-xl sm:text-2xl font-black text-on-surface tracking-tight mb-2" data-i18n="khutba.c1_title">
+                            <h3 class="font-body-md text-lg sm:text-xl font-bold text-on-surface tracking-tight leading-snug mb-2.5" data-i18n="khutba.c1_title">
                                 La Unión de la Comunidad y Aferrarse a la Guía
                             </h3>
-                            <p class="text-xs md:text-sm font-semibold text-[#006233] uppercase tracking-wide mb-4" data-i18n="khutba.c1_sub">
-                                Aferrarse al Corán y a la Sunnah y evitar la división
-                            </p>
 
-                            <!-- Quran Verse Callout -->
-                            <div class="bg-[#006233]/5 rounded-xl p-4 mb-4 border-l-4 border-[#006233] rtl:border-l-0 rtl:border-r-4">
-                                <p class="font-['Amiri'] text-base md:text-lg text-primary text-right font-semibold leading-loose" dir="rtl" data-i18n="khutba.c1_verse">
-                                    ﴿ وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا ﴾
-                                </p>
-                                <p class="text-[11px] text-on-surface-variant/80 mt-1" data-i18n="khutba.c1_verse_ref">Surah Al-Imran: 103</p>
-                            </div>
-
-                            <p class="text-sm text-on-surface-variant leading-relaxed mb-4 line-clamp-3" data-i18n="khutba.c1_desc">
+                            <p class="text-sm text-on-surface-variant leading-relaxed mb-5 line-clamp-2" data-i18n="khutba.c1_desc">
                                 «Y aferraos a la cuerda de Alá todos juntos y no os dividáis...» Los mandatos que complacen a Alá y la promesa de no extraviarse jamás siguiendo el Corán y la Sunnah.
                             </p>
                         </div>
 
-                        <div class="pt-4 border-t border-primary/10 flex items-center justify-between gap-3 mt-auto">
-                            <span class="text-xs text-on-surface-variant/70" data-i18n="khutba.c1_source">Sahih Muslim</span>
-                            <button type="button" class="jutba-cta-btn jutba-open-btn justify-center" data-jutba="1">
+                        <div class="pt-4 border-t border-black/10 flex items-center justify-between gap-3 mt-auto">
+                            <span class="text-[11px] text-on-surface-variant/75 font-medium truncate" data-i18n="khutba.c1_source">Sahih Muslim</span>
+                            <button type="button" class="jutba-cta-btn jutba-open-btn shrink-0 whitespace-nowrap" data-jutba="1">
                                 <span data-i18n="khutba.btn_read">Leer Jutba Completa</span>
                                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
                             </button>
@@ -1151,38 +1146,28 @@
                     </div>
 
                     <!-- Card 3: Jutba 3 - El Respeto a los Límites y la Propiedad -->
-                    <div class="jutba-card p-6 md:p-8 flex flex-col justify-between flex-shrink-0 w-[88vw] sm:w-[480px] md:w-[450px] lg:w-[470px] snap-center min-h-[440px]">
+                    <div class="jutba-card p-5 sm:p-6 md:p-7 flex flex-col justify-between flex-shrink-0 w-[84vw] sm:w-[360px] md:w-[380px] lg:w-[390px] snap-center">
                         <div>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                                 <span class="jutba-badge jutba-badge-ethics">
                                     <span class="material-symbols-outlined text-xs">gavel</span>
                                     <span data-i18n="khutba.badge_ethics">Ética y Justicia</span>
                                 </span>
-                                <span class="text-xs font-semibold text-on-surface-variant tracking-wider uppercase" data-i18n="khutba.c3_tag">Jutba 3 • Derechos y Propiedad</span>
+                                <span class="text-[11px] font-semibold text-on-surface-variant/80 tracking-wider uppercase" data-i18n="khutba.c3_tag">Jutba 3 • Derechos y Propiedad</span>
                             </div>
 
-                            <h3 class="font-['Outfit'] text-xl sm:text-2xl font-black text-on-surface tracking-tight mb-2" data-i18n="khutba.c3_title">
+                            <h3 class="font-body-md text-lg sm:text-xl font-bold text-on-surface tracking-tight leading-snug mb-2.5" data-i18n="khutba.c3_title">
                                 El Respeto a los Límites y la Propiedad Ajena
                             </h3>
-                            <p class="text-xs md:text-sm font-semibold text-[#C1272D] uppercase tracking-wide mb-4" data-i18n="khutba.c3_sub">
-                                La gravedad de alterar linderos o usurpar derechos ajenos
-                            </p>
-                            
-                            <!-- Ethics Box -->
-                            <div class="bg-[#C1272D]/5 rounded-xl p-4 mb-4 border-l-4 border-[#C1272D] rtl:border-l-0 rtl:border-r-4">
-                                <p class="text-xs md:text-sm italic text-on-surface-variant leading-relaxed line-clamp-3" data-i18n="khutba.c3_hadith">
-                                    «Que Allah maldiga a quien altere los límites de la tierra.»
-                                </p>
-                            </div>
 
-                            <p class="text-sm text-on-surface-variant leading-relaxed mb-4 line-clamp-3" data-i18n="khutba.c3_desc">
+                            <p class="text-sm text-on-surface-variant leading-relaxed mb-5 line-clamp-2" data-i18n="khutba.c3_desc">
                                 Advertencias del Profeta (ﷺ) sobre no usurpar tierras ni alterar linderos. Explicación completa del Hadiz en Sahih Muslim.
                             </p>
                         </div>
 
-                        <div class="pt-4 border-t border-primary/10 flex items-center justify-between gap-3 mt-auto">
-                            <span class="text-xs text-on-surface-variant/70 font-medium" data-i18n="khutba.c3_source">Sahih Muslim</span>
-                            <button type="button" class="jutba-cta-btn jutba-open-btn justify-center" data-jutba="3">
+                        <div class="pt-4 border-t border-black/10 flex items-center justify-between gap-3 mt-auto">
+                            <span class="text-[11px] text-on-surface-variant/75 font-medium truncate" data-i18n="khutba.c3_source">Sahih Muslim</span>
+                            <button type="button" class="jutba-cta-btn jutba-open-btn shrink-0 whitespace-nowrap" data-jutba="3">
                                 <span data-i18n="khutba.btn_read">Leer Jutba Completa</span>
                                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
                             </button>
@@ -1208,7 +1193,7 @@
             </div>
         </section>
 
-        <!-- Moroccan Divider: Jutba → Consulta al Imán -->
+        <!-- Moroccan Divider: Jutba → Clases -->
         <div class="moroccan-divider" aria-hidden="true">
             <svg viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="1200" height="40" fill="#f5efe4"/>
@@ -1231,10 +1216,78 @@
             </svg>
         </div>
 
+        <!-- ========================================== -->
+        <!-- MINI SECCIÓN: CLASES DE CORÁN E ISLAM      -->
+        <!-- ========================================== -->
+        <section class="py-8 md:py-12 snap-start scroll-mt-[72px] relative overflow-hidden" id="clases" style="background: linear-gradient(180deg, #f5efe4 0%, #f7f3ec 100%);">
+            <div class="container mx-auto px-margin-mobile md:px-gutter max-w-container-max relative z-10">
+                <div class="premium-glass-card rounded-2xl p-5 sm:p-6 md:p-8 border border-[#a87c2b]/25 relative overflow-hidden">
+                    <!-- Subtle geometric dot pattern -->
+                    <div class="absolute inset-0 opacity-[0.035] pointer-events-none" aria-hidden="true"
+                        style="background-image: radial-gradient(#006233 1px, transparent 1px), radial-gradient(#a87c2b 1px, transparent 1px); background-size: 24px 24px; background-position: 0 0, 12px 12px;">
+                    </div>
+
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center">
+                        <!-- Info Column -->
+                        <div class="md:col-span-7 space-y-2.5">
+                            <div class="inline-flex items-center gap-2">
+                                <span class="w-5 h-[2px] bg-[#a87c2b] rounded-full"></span>
+                                <span class="font-body-md text-xs font-bold text-[#a87c2b] uppercase tracking-widest" data-i18n="classes.eyebrow">Fines de semana</span>
+                            </div>
+
+                            <h2 class="font-headline-md text-2xl sm:text-3xl md:text-4xl text-on-surface font-bold tracking-tight leading-tight" style="text-wrap: balance;" data-i18n="classes.title">
+                                Clases de Corán e Islam
+                            </h2>
+
+                            <p class="font-body-md text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-xl" data-i18n="classes.desc">
+                                Espacio abierto de aprendizaje del Corán y fundamentos del Islam para nuestra comunidad.
+                            </p>
+
+                            <div class="pt-1 flex items-center gap-2 text-xs sm:text-sm text-on-surface-variant/80 font-medium font-legal">
+                                <span class="material-symbols-outlined text-base text-primary shrink-0">location_on</span>
+                                <span data-i18n="classes.location">Presencial en la Mezquita Arrahma · Palma de Mallorca</span>
+                            </div>
+                        </div>
+
+                        <!-- Schedule Column (Saturday & Sunday) -->
+                        <div class="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-3">
+                            <!-- Saturday -->
+                            <div class="rounded-xl bg-white/80 border border-primary/15 px-4 py-3.5 shadow-sm flex items-center justify-between sm:flex-col sm:items-start sm:gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined text-lg">menu_book</span>
+                                    </span>
+                                    <span class="font-body-md font-bold text-sm sm:text-base text-on-surface" data-i18n="classes.saturday">Sábados</span>
+                                </div>
+                                <div class="flex items-center gap-2 sm:w-full sm:justify-between">
+                                    <span class="font-body-md font-bold text-sm sm:text-base text-primary tabular-nums" dir="ltr">10:00 – 12:00</span>
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#a87c2b]/15 text-[#8a631d]" data-i18n="classes.duration">2 h</span>
+                                </div>
+                            </div>
+
+                            <!-- Sunday -->
+                            <div class="rounded-xl bg-white/80 border border-primary/15 px-4 py-3.5 shadow-sm flex items-center justify-between sm:flex-col sm:items-start sm:gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined text-lg">menu_book</span>
+                                    </span>
+                                    <span class="font-body-md font-bold text-sm sm:text-base text-on-surface" data-i18n="classes.sunday">Domingos</span>
+                                </div>
+                                <div class="flex items-center gap-2 sm:w-full sm:justify-between">
+                                    <span class="font-body-md font-bold text-sm sm:text-base text-primary tabular-nums" dir="ltr">10:00 – 12:00</span>
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#a87c2b]/15 text-[#8a631d]" data-i18n="classes.duration">2 h</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Consult the Imam Section -->
-        <section class="py-section-gap snap-start scroll-mt-[72px] relative" id="consulta" style="background: linear-gradient(135deg, #f5efe4 0%, #ede6d6 50%, #f0ead9 100%);">
+        <section class="py-12 md:py-20 snap-start scroll-mt-[72px] relative overflow-hidden" id="consulta" style="background: linear-gradient(135deg, #f5efe4 0%, #ede6d6 50%, #f0ead9 100%);">
             <!-- Decorative community image strip (desktop only) -->
-            <div class="hidden md:block absolute inset-y-0 right-0 w-2/5 lg:w-1/3 overflow-hidden">
+            <div class="hidden md:block absolute inset-y-0 right-0 w-2/5 lg:w-1/3 overflow-hidden pointer-events-none">
                 <picture>
                     <source srcset="assets/extra_3835.webp" type="image/webp" />
                     <img src="assets/extra_3835.jpg" alt="Comunidad Mezquita Arrahma" class="w-full h-full object-cover object-center opacity-25" loading="lazy" />
@@ -1242,22 +1295,22 @@
                 <div class="absolute inset-0 bg-gradient-to-r from-[#f0ead9] via-[#f0ead9]/60 to-transparent"></div>
             </div>
             <div class="container mx-auto px-margin-mobile md:px-gutter max-w-container-max relative z-10">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14 items-start md:items-center">
                     <div class="flex flex-col justify-center">
-                        <div class="inline-flex items-center gap-3 mb-6">
-                            <span class="w-8 h-[2px] bg-primary rounded-full"></span>
-                            <span class="font-['Outfit'] text-sm md:text-base font-semibold text-primary uppercase tracking-wider"
+                        <div class="inline-flex items-center gap-2.5 mb-3">
+                            <span class="w-6 h-[2px] bg-primary rounded-full"></span>
+                            <span class="font-body-md text-xs md:text-sm font-bold text-primary uppercase tracking-widest"
                                 data-i18n="imam.subtitle">Tu casa espiritual en Mallorca</span>
                         </div>
 
-                        <h2 class="font-['Outfit'] text-3xl md:text-4xl lg:text-5xl text-on-surface mb-8 leading-[1.15] font-black uppercase tracking-tight"
+                        <h2 class="font-headline-md text-3xl md:text-4xl lg:text-5xl text-on-surface mb-4 md:mb-6 leading-[1.12] font-bold tracking-tight" style="text-wrap: balance;"
                             data-i18n="imam.section_title">Un espacio de escucha y orientación</h2>
 
-                        <div class="relative mb-10">
+                        <div class="relative mb-6 md:mb-8">
                             <div
-                                class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary to-primary/20 rounded-full">
+                                class="absolute left-0 rtl:left-auto rtl:right-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary to-primary/20 rounded-full">
                             </div>
-                            <p class="font-body-md text-lg text-on-surface-variant leading-relaxed pl-6 py-2"
+                            <p class="font-body-md text-sm sm:text-base md:text-lg text-on-surface-variant leading-relaxed pl-5 rtl:pl-0 rtl:pr-5 py-1"
                                 data-i18n="imam.section_desc">
                                 Nuestro Imán está siempre disponible para acompañarte, brindarte guía, o simplemente
                                 ofrecerte un espacio seguro para ser escuchado con total confidencialidad. Una puerta
@@ -1265,98 +1318,108 @@
                             </p>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 md:gap-4">
                             <div
-                                class="premium-glass-card rounded-2xl p-6 group">
+                                class="bg-white/95 rounded-xl p-4 border-[1.5px] border-[#1c1b18]/30 shadow-[0_4px_12px_rgba(0,0,0,0.03)] flex items-start gap-3.5 group">
                                 <div
-                                    class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary transition-colors duration-300">
+                                    class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary transition-colors duration-200">
                                     <span
-                                        class="material-symbols-outlined text-primary text-3xl group-hover:text-on-primary transition-colors duration-300">menu_book</span>
+                                        class="material-symbols-outlined text-primary text-xl group-hover:text-on-primary transition-colors duration-200">menu_book</span>
                                 </div>
-                                <h4 class="font-['Outfit'] text-lg md:text-xl text-on-surface font-bold uppercase tracking-wide mb-3"
-                                    data-i18n="imam.feature1_title">Guía Espiritual</h4>
-                                <p class="text-on-surface-variant leading-relaxed" data-i18n="imam.feature1_desc">
-                                    Respuestas basadas en el Corán y la Sunnah.</p>
+                                <div>
+                                    <h4 class="font-body-md text-sm md:text-base text-on-surface font-bold uppercase tracking-wide mb-0.5"
+                                        data-i18n="imam.feature1_title">Guía Espiritual</h4>
+                                    <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed" data-i18n="imam.feature1_desc">
+                                        Respuestas basadas en el Corán y la Sunnah.</p>
+                                </div>
                             </div>
 
                             <div
-                                class="bg-surface rounded-2xl p-6 shadow-sm border border-outline-variant/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+                                class="bg-white/95 rounded-xl p-4 border-[1.5px] border-[#1c1b18]/30 shadow-[0_4px_12px_rgba(0,0,0,0.03)] flex items-start gap-3.5 group">
                                 <div
-                                    class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary transition-colors duration-300">
+                                    class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary transition-colors duration-200">
                                     <span
-                                        class="material-symbols-outlined text-primary text-3xl group-hover:text-on-primary transition-colors duration-300">diversity_1</span>
+                                        class="material-symbols-outlined text-primary text-xl group-hover:text-on-primary transition-colors duration-200">diversity_1</span>
                                 </div>
-                                <h4 class="font-['Outfit'] text-lg md:text-xl text-on-surface font-bold uppercase tracking-wide mb-3"
-                                    data-i18n="imam.feature2_title">Consejería Familiar</h4>
-                                <p class="text-on-surface-variant leading-relaxed" data-i18n="imam.feature2_desc">
-                                    Mediación y apoyo para la armonía en el hogar.</p>
+                                <div>
+                                    <h4 class="font-body-md text-sm md:text-base text-on-surface font-bold uppercase tracking-wide mb-0.5"
+                                        data-i18n="imam.feature2_title">Consejería Familiar</h4>
+                                    <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed" data-i18n="imam.feature2_desc">
+                                        Mediación y apoyo para la armonía en el hogar.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <!-- Contact Form (Dark Luxury Aesthetic) -->
-                    <div class="rounded-2xl p-6 md:p-8 relative overflow-hidden bg-black/90 backdrop-blur-xl border-2 border-[#a87c2b]/40 shadow-[0_15px_45px_rgba(0,0,0,0.35)]">
-                        <!-- Background Image & Overlay -->
-                        <div class="absolute inset-0 bg-[url('assets/contacto_bg.webp')] bg-cover bg-right-top z-0 opacity-20 mix-blend-luminosity"></div>
-                        <div class="absolute inset-0 bg-gradient-to-b from-black/85 via-black/90 to-black/95 z-0"></div>
-                        
-                        <!-- Decorative element -->
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-[#a87c2b]/15 rounded-bl-full pointer-events-none z-0"></div>
+
+                    <!-- Contact Form (Minimalist Warm Ivory & Crisp Frame) -->
+                    <div class="w-full rounded-[18px] p-5 sm:p-7 md:p-8 relative overflow-hidden bg-white border-[1.5px] border-[#1c1b18]/40 shadow-[0_14px_38px_rgba(28,27,24,0.08)]">
+                        <!-- Moroccan Top Accent Hairline -->
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#006233] via-[#a87c2b] to-[#C1272D]"></div>
+
                         <div id="imam-form-success"
-                            class="hidden absolute inset-0 z-20 bg-neutral-950 flex flex-col items-center justify-center text-center p-8 rounded-2xl border border-[#a87c2b]/40">
-                            <span class="material-symbols-outlined text-[#fbca1f] text-6xl mb-4">check_circle</span>
-                            <h3 class="font-['Outfit'] text-xl font-bold uppercase tracking-wide text-white mb-2"
+                            class="hidden absolute inset-0 z-20 bg-white flex flex-col items-center justify-center text-center p-6 sm:p-8 rounded-2xl">
+                            <div class="w-14 h-14 rounded-full bg-[#006233]/10 flex items-center justify-center mb-4">
+                                <span class="material-symbols-outlined text-[#006233] text-4xl">check_circle</span>
+                            </div>
+                            <h3 class="font-body-md text-xl font-bold uppercase tracking-wide text-[#1c1b18] mb-2"
                                 data-i18n="imam.success_title">Mensaje Enviado</h3>
-                            <p class="font-body-md text-body-md text-white/80" data-i18n="imam.success_desc">
+                            <p class="font-body-md text-sm text-on-surface-variant max-w-xs leading-relaxed" data-i18n="imam.success_desc">
                                 Que la paz sea contigo. El Imán ha recibido tu mensaje y te responderá a la brevedad
                                 posible insha'Allah.</p>
-                            <button id="imam-form-reset"
-                                class="mt-8 px-6 py-2 border border-[#a87c2b]/50 rounded-full font-body-md text-body-md text-white hover:bg-white/10 transition-colors"
+                            <button id="imam-form-reset" type="button"
+                                class="mt-6 px-6 py-2.5 bg-[#1c1b18] hover:bg-[#2f2d28] rounded-full font-body-md text-xs font-bold uppercase tracking-wider text-white transition-all active:scale-[0.97]"
                                 data-i18n="imam.success_reset">Enviar otro mensaje</button>
                         </div>
-                        <form id="imam-form" class="space-y-5 relative z-10 transition-opacity duration-300">
+
+                        <form id="imam-form" class="space-y-4 relative z-10 transition-opacity duration-300 pt-1">
                             <div>
-                                <label class="block font-label-caps text-label-caps text-[#fbca1f] font-bold mb-2 tracking-wider"
+                                <label class="block font-body-md text-xs text-[#1c1b18] font-bold uppercase mb-1.5 tracking-wider"
                                     for="name" data-i18n="imam.name">Nombre Completo</label>
-                                <input required
-                                    class="w-full bg-white/5 border-0 border-b border-[#a87c2b]/50 focus:border-[#fbca1f] focus:ring-0 px-3 py-2.5 font-body-md text-white placeholder-white/40 transition-all duration-300 rounded-t-lg"
+                                <input required name="name" autocomplete="name" enterkeyhint="next"
+                                    class="w-full bg-[#faf7f2] focus:bg-white border border-[#1c1b18]/25 focus:border-[#a87c2b] focus:ring-2 focus:ring-[#a87c2b]/20 focus:outline-none px-4 py-3 min-h-[48px] font-body-md text-base text-[#1c1b18] placeholder-[#1c1b18]/40 transition-all duration-200 rounded-[10px]"
                                     id="name" placeholder="Su nombre" type="text" data-i18n="imam.name_ph" />
                             </div>
                             <div>
-                                <label class="block font-label-caps text-label-caps text-[#fbca1f] font-bold mb-2 tracking-wider"
+                                <label class="block font-body-md text-xs text-[#1c1b18] font-bold uppercase mb-1.5 tracking-wider"
                                     for="email" data-i18n="imam.email">Correo Electrónico</label>
-                                <input required
-                                    class="w-full bg-white/5 border-0 border-b border-[#a87c2b]/50 focus:border-[#fbca1f] focus:ring-0 px-3 py-2.5 font-body-md text-white placeholder-white/40 transition-all duration-300 rounded-t-lg"
+                                <input required name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next"
+                                    class="w-full bg-[#faf7f2] focus:bg-white border border-[#1c1b18]/25 focus:border-[#a87c2b] focus:ring-2 focus:ring-[#a87c2b]/20 focus:outline-none px-4 py-3 min-h-[48px] font-body-md text-base text-[#1c1b18] placeholder-[#1c1b18]/40 transition-all duration-200 rounded-[10px]"
                                     id="email" placeholder="su@email.com" type="email" data-i18n="imam.email_ph" />
                             </div>
                             <div>
-                                <label class="block font-label-caps text-label-caps text-[#fbca1f] font-bold mb-2 tracking-wider"
+                                <label class="block font-body-md text-xs text-[#1c1b18] font-bold uppercase mb-1.5 tracking-wider"
                                     for="subject" data-i18n="imam.subject">Asunto</label>
-                                <select required
-                                    class="w-full bg-white/5 border-0 border-b border-[#a87c2b]/50 focus:border-[#fbca1f] focus:ring-0 px-3 py-2.5 font-body-md text-white transition-all duration-300 rounded-t-lg cursor-pointer"
-                                    id="subject">
-                                    <option value="" disabled selected class="bg-neutral-900 text-white/70" data-i18n="imam.subj_opt1">Seleccione un asunto
-                                    </option>
-                                    <option value="Fatwa" class="bg-neutral-900 text-white" data-i18n="imam.subj_opt2">Pregunta Religiosa (Fatwa)</option>
-                                    <option value="Matrimonio" class="bg-neutral-900 text-white" data-i18n="imam.subj_opt3">Consejería Matrimonial
-                                    </option>
-                                    <option value="Conversion" class="bg-neutral-900 text-white" data-i18n="imam.subj_opt4">Conversión al Islam</option>
-                                    <option value="Otro" class="bg-neutral-900 text-white" data-i18n="imam.subj_opt5">Otro</option>
-                                </select>
+                                <div class="relative">
+                                    <select required name="subject"
+                                        class="w-full appearance-none bg-[#faf7f2] focus:bg-white border border-[#1c1b18]/25 focus:border-[#a87c2b] focus:ring-2 focus:ring-[#a87c2b]/20 focus:outline-none px-4 pr-10 py-3 min-h-[48px] font-body-md text-base text-[#1c1b18] transition-all duration-200 rounded-[10px] cursor-pointer"
+                                        id="subject">
+                                        <option value="" disabled selected class="bg-white text-[#1c1b18]/60" data-i18n="imam.subj_opt1">Seleccione un asunto
+                                        </option>
+                                        <option value="Fatwa" class="bg-white text-[#1c1b18]" data-i18n="imam.subj_opt2">Pregunta Religiosa (Fatwa)</option>
+                                        <option value="Matrimonio" class="bg-white text-[#1c1b18]" data-i18n="imam.subj_opt3">Consejería Matrimonial
+                                        </option>
+                                        <option value="Conversion" class="bg-white text-[#1c1b18]" data-i18n="imam.subj_opt4">Conversión al Islam</option>
+                                        <option value="Otro" class="bg-white text-[#1c1b18]" data-i18n="imam.subj_opt5">Otro</option>
+                                    </select>
+                                    <span class="material-symbols-outlined pointer-events-none absolute right-3 rtl:right-auto rtl:left-3 top-1/2 -translate-y-1/2 text-[#1c1b18]/60 text-xl">expand_more</span>
+                                </div>
                             </div>
                             <div>
-                                <label class="block font-label-caps text-label-caps text-[#fbca1f] font-bold mb-2 tracking-wider"
+                                <label class="block font-body-md text-xs text-[#1c1b18] font-bold uppercase mb-1.5 tracking-wider"
                                     for="message" data-i18n="imam.msg">Mensaje</label>
-                                <textarea required
-                                    class="w-full bg-white/5 border-0 border-b border-[#a87c2b]/50 focus:border-[#fbca1f] focus:ring-0 px-3 py-2.5 font-body-md text-white placeholder-white/40 transition-all duration-300 rounded-t-lg resize-none"
+                                <textarea required name="message"
+                                    class="w-full bg-[#faf7f2] focus:bg-white border border-[#1c1b18]/25 focus:border-[#a87c2b] focus:ring-2 focus:ring-[#a87c2b]/20 focus:outline-none px-4 py-3 font-body-md text-base text-[#1c1b18] placeholder-[#1c1b18]/40 transition-all duration-200 rounded-[10px] resize-y min-h-[96px]"
                                     id="message" placeholder="¿En qué podemos ayudarle?" rows="3"
                                     data-i18n="imam.msg_ph"></textarea>
                             </div>
-                            <button id="imam-form-submit"
-                                class="w-full bg-gradient-to-r from-amber-700 via-amber-600 to-yellow-600 hover:from-amber-600 hover:to-yellow-500 text-white py-3.5 rounded-xl font-body-md text-body-md font-bold mt-6 transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(180,120,20,0.35)] border border-amber-500/30 active:scale-95 disabled:opacity-70"
-                                type="submit">
-                                <span class="submit-text" data-i18n="imam.send">Enviar Mensaje</span>
-                                <span class="material-symbols-outlined text-base submit-icon">send</span>
-                            </button>
+                            <div class="pt-1">
+                                <button id="imam-form-submit"
+                                    class="w-full bg-[#1c1b18] hover:bg-[#966d24] text-white py-3.5 px-6 rounded-full font-body-md text-xs font-bold uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(28,27,24,0.18)] active:scale-[0.98] disabled:opacity-70"
+                                    type="submit">
+                                    <span class="submit-text" data-i18n="imam.send">Enviar Mensaje</span>
+                                    <span class="material-symbols-outlined text-base text-[#fbca1f] submit-icon">send</span>
+                                </button>
+                            </div>
                         </form>
                     </div>
                 </div>
@@ -1396,7 +1459,7 @@
                         <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent z-0"></div>
                         <div class="relative z-10 flex flex-col h-full justify-between">
                             <div>
-                                <h2 class="font-['Outfit'] text-3xl md:text-4xl lg:text-5xl text-on-surface mb-4 font-black uppercase tracking-tight"
+                                <h2 class="font-headline-md text-3xl md:text-4xl lg:text-5xl text-on-surface mb-4 font-bold tracking-tight" style="text-wrap: balance;"
                                     data-i18n="support.title">Construyamos juntos nuestra comunidad</h2>
                                 <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mb-8"
                                     data-i18n="support.desc">
@@ -1480,13 +1543,13 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                     <!-- Contact Info -->
                     <div>
-                        <h2 class="font-['Outfit'] text-3xl md:text-4xl lg:text-5xl text-on-surface mb-8 font-black uppercase tracking-tight" data-i18n="contact.title">
+                        <h2 class="font-headline-md text-3xl md:text-4xl lg:text-5xl text-on-surface mb-8 font-bold tracking-tight" style="text-wrap: balance;" data-i18n="contact.title">
                             Información de Contacto</h2>
                         <div class="space-y-6">
                             <div class="flex items-start gap-4">
                                 <span class="material-symbols-outlined text-primary mt-1">call</span>
                                 <div>
-                                    <h4 class="font-['Outfit'] text-sm font-semibold text-primary uppercase tracking-wide mb-1"
+                                    <h4 class="font-body-md text-sm font-semibold text-primary uppercase tracking-wide mb-1"
                                         data-i18n="contact.phone">Teléfono</h4>
                                     <p class="font-body-md text-body-md text-on-surface" id="phone-number">+34 685 15 53
                                         20</p>
@@ -1495,7 +1558,7 @@
                             <div class="flex items-start gap-4">
                                 <span class="material-symbols-outlined text-primary mt-1">mail</span>
                                 <div>
-                                    <h4 class="font-['Outfit'] text-sm font-semibold text-primary uppercase tracking-wide mb-1"
+                                    <h4 class="font-body-md text-sm font-semibold text-primary uppercase tracking-wide mb-1"
                                         data-i18n="contact.email">Email</h4>
                                     <p class="font-body-md text-body-md text-on-surface" id="contact-email-display">Skimarrakech@gmail.com</p>
                                 </div>
@@ -1512,7 +1575,7 @@
                                 <div class="w-10 h-10 rounded-full bg-[#fbca1f]/20 flex items-center justify-center">
                                     <span class="material-symbols-outlined text-[#a87c2b] text-[20px]">handshake</span>
                                 </div>
-                                <h4 class="font-['Outfit'] text-lg md:text-xl text-on-surface font-bold uppercase tracking-wide"
+                                <h4 class="font-body-md text-lg md:text-xl text-on-surface font-bold uppercase tracking-wide"
                                     data-i18n="contact.colab_title">Proyecto Solidario</h4>
                             </div>
 
@@ -1572,7 +1635,7 @@
                 </button>
                 <div class="text-center mb-6 pt-2">
                     <span class="material-symbols-outlined text-primary text-5xl mb-2">favorite</span>
-                    <h3 class="font-['Outfit'] text-xl md:text-2xl text-on-surface font-bold uppercase tracking-wide" data-i18n="modal.title">Apoya Nuestra
+                    <h3 class="font-headline-sm text-xl md:text-2xl text-on-surface font-bold tracking-tight" data-i18n="modal.title">Apoya Nuestra
                         Mezquita</h3>
                     <p class="font-body-md text-body-md text-on-surface-variant mt-2" data-i18n="modal.desc">
                         Próximamente habilitaremos los siguientes métodos de donación en línea:</p>
@@ -1616,69 +1679,10 @@
                     <span class="material-symbols-outlined">close</span>
                 </button>
                 <div class="text-center mb-6 pt-2 shrink-0">
-                    <h3 id="text-modal-title" class="font-['Outfit'] text-xl md:text-2xl text-primary font-bold uppercase tracking-wide">Título</h3>
+                    <h3 id="text-modal-title" class="font-headline-sm text-xl md:text-2xl text-primary font-bold tracking-tight">Título</h3>
                 </div>
                 <div id="text-modal-content"
-                    class="overflow-y-auto pr-4 text-on-surface-variant text-sm space-y-4 font-body-md pb-4 text-left leading-relaxed">
-                </div>
-            </div>
-        </dialog>
-
-        <!-- WhatsApp Floating Button -->
-        <button id="whatsapp-btn"
-            class="fixed bottom-6 right-6 z-[60] bg-[#25D366] text-white p-3 md:p-4 rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-all duration-300 opacity-0 pointer-events-none flex items-center justify-center lg:hidden">
-            <!-- SVG for WhatsApp Icon -->
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="md:w-[28px] md:h-[28px]" fill="currentColor" viewBox="0 0 16 16">
-                <path
-                    d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z" />
-            </svg>
-        </button>
-
-        <!-- WhatsApp Options Modal -->
-        <dialog id="whatsapp-modal"
-            class="bg-transparent m-auto p-0 backdrop:bg-black/60 backdrop:backdrop-blur-sm transition-all">
-            <div
-                class="bg-surface rounded-xl shadow-2xl w-[90vw] max-sm p-8 relative overflow-hidden border border-outline-variant/30 text-center">
-                <button id="close-whatsapp-modal"
-                    class="absolute top-4 right-4 text-on-surface-variant hover:text-on-surface p-3 rounded-full hover:bg-surface-variant transition-colors z-10">
-                    <span class="material-symbols-outlined">close</span>
-                </button>
-                <div class="mb-6 pt-2">
-                    <span class="material-symbols-outlined text-[#25D366] text-5xl mb-2">chat</span>
-                    <h3 class="font-['Outfit'] text-xl md:text-2xl text-on-surface font-bold uppercase tracking-wide" data-i18n="wa.title">Consulta por
-                        WhatsApp</h3>
-                    <p class="font-body-md text-body-md text-on-surface-variant mt-2" data-i18n="wa.desc">Selecciona el
-                        asunto de tu consulta:</p>
-                </div>
-                <div class="flex flex-col gap-3">
-                    <button
-                        class="wa-option-btn w-full bg-surface-container text-on-surface py-3 rounded font-body-md border border-outline-variant/30 hover:bg-primary hover:text-on-primary hover:border-primary transition-colors text-left px-6 flex items-center justify-between group"
-                        data-subject="Pregunta Religiosa (Fatwa)">
-                        <span data-i18n="wa.opt1">Pregunta Religiosa (Fatwa)</span>
-                        <span
-                            class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
-                    </button>
-                    <button
-                        class="wa-option-btn w-full bg-surface-container text-on-surface py-3 rounded font-body-md border border-outline-variant/30 hover:bg-primary hover:text-on-primary hover:border-primary transition-colors text-left px-6 flex items-center justify-between group"
-                        data-subject="Consejería Matrimonial">
-                        <span data-i18n="wa.opt2">Consejería Matrimonial</span>
-                        <span
-                            class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
-                    </button>
-                    <button
-                        class="wa-option-btn w-full bg-surface-container text-on-surface py-3 rounded font-body-md border border-outline-variant/30 hover:bg-primary hover:text-on-primary hover:border-primary transition-colors text-left px-6 flex items-center justify-between group"
-                        data-subject="Conversión al Islam">
-                        <span data-i18n="wa.opt3">Conversión al Islam</span>
-                        <span
-                            class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
-                    </button>
-                    <button
-                        class="wa-option-btn w-full bg-surface-container text-on-surface py-3 rounded font-body-md border border-outline-variant/30 hover:bg-primary hover:text-on-primary hover:border-primary transition-colors text-left px-6 flex items-center justify-between group"
-                        data-subject="Otra consulta">
-                        <span data-i18n="wa.opt4">Otro</span>
-                        <span
-                            class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
-                    </button>
+                    class="overflow-y-auto pr-4 text-on-surface-variant text-sm space-y-4 font-legal pb-4 text-left leading-relaxed">
                 </div>
             </div>
         </dialog>
@@ -1729,31 +1733,31 @@
                             href="#donde-estamos" data-i18n="nav.location">Dónde estamos</a>
                     </nav>
                 </div>
-                <div class="flex flex-col gap-4 text-left">
-                    <span class="font-label-caps text-label-caps text-white/40 mb-1 uppercase tracking-widest text-[11px] md:text-xs"
+                <div class="flex flex-col gap-4 text-left font-legal">
+                    <span class="font-legal text-white/45 mb-1 uppercase tracking-widest text-[11px] md:text-xs font-semibold"
                         data-i18n="footer.legal">Legal</span>
                     <nav class="flex flex-col gap-3 items-start">
-                        <a id="link-aviso"
-                            class="font-body-md text-sm md:text-body-md text-white/70 hover:text-white tracking-wide transition-colors"
-                            href="legal.html" data-i18n="footer.legal1">Aviso Legal</a>
-                        <a id="link-privacidad"
-                            class="font-body-md text-sm md:text-body-md text-white/70 hover:text-white tracking-wide transition-colors"
-                            href="legal.html" data-i18n="footer.legal2">Privacidad</a>
-                        <a id="link-cookies-footer"
-                            class="font-body-md text-sm md:text-body-md text-white/70 hover:text-white tracking-wide transition-colors"
-                            href="legal.html" data-i18n="footer.legal3">Política de Cookies</a>
+                        <a id="link-aviso" target="_blank" rel="noopener"
+                            class="legal-page-link font-legal text-sm text-white/75 hover:text-white tracking-wide transition-colors"
+                            href="legal.html?doc=aviso-legal" data-i18n="footer.legal1">Aviso Legal</a>
+                        <a id="link-privacidad" target="_blank" rel="noopener"
+                            class="legal-page-link font-legal text-sm text-white/75 hover:text-white tracking-wide transition-colors"
+                            href="legal.html?doc=privacidad" data-i18n="footer.legal2">Privacidad</a>
+                        <a id="link-cookies-footer" target="_blank" rel="noopener"
+                            class="legal-page-link font-legal text-sm text-white/75 hover:text-white tracking-wide transition-colors"
+                            href="legal.html?doc=cookies" data-i18n="footer.legal3">Política de Cookies</a>
                     </nav>
                 </div>
             </div>
 
             <!-- Bottom Bar: Copyright -->
             <div
-                class="md:col-span-12 mt-12 pt-8 border-t border-white/10 flex flex-col items-center justify-center gap-2 order-4">
-                <p class="font-body-md text-body-md text-white/50 text-sm text-center" data-i18n="footer.rights">
+                class="md:col-span-12 mt-12 pt-8 border-t border-white/10 flex flex-col items-center justify-center gap-2 order-4 font-legal">
+                <p class="font-legal text-white/50 text-xs sm:text-sm text-center" data-i18n="footer.rights">
                     © 2024 Mezquita Arrahma. Todos los derechos reservados.
                 </p>
                 <p
-                    class="font-body-md text-body-md text-white/30 text-xs text-center mt-2 tracking-wider uppercase opacity-85 hover:opacity-100 transition-opacity duration-300">
+                    class="font-legal text-white/35 text-xs text-center mt-2 tracking-wider uppercase opacity-85 hover:opacity-100 transition-opacity duration-300">
                     <a class="hover:text-primary transition-colors flex items-center gap-1.5 justify-center"
                         href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer">
                         <span data-i18n="footer.made_by">Made by</span>
@@ -1766,7 +1770,7 @@
 
     <!-- Cookie Consent Banner (Custom Card Design) -->
     <div id="cookie-banner"
-        class="fixed bottom-6 left-1/2 -translate-x-1/2 md:-translate-x-0 md:left-6 z-[100] transform translate-y-[150%] transition-transform duration-700 ease-out [--shadow:rgba(60,64,67,0.3)_0_1px_2px_0,rgba(60,64,67,0.15)_0_2px_6px_2px] w-11/12 max-w-[300px] h-auto rounded-2xl bg-white [box-shadow:var(--shadow)]">
+        class="font-legal fixed bottom-6 left-1/2 -translate-x-1/2 md:-translate-x-0 md:left-6 z-[100] transform translate-y-[150%] transition-transform duration-700 ease-out [--shadow:rgba(60,64,67,0.3)_0_1px_2px_0,rgba(60,64,67,0.15)_0_2px_6px_2px] w-11/12 max-w-[300px] h-auto rounded-2xl bg-white [box-shadow:var(--shadow)]">
         <div class="flex flex-col items-center justify-between pt-9 px-6 pb-6 relative">
             <span class="relative mx-auto -mt-16 mb-8 drop-shadow-md">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" height="46" width="65">
@@ -1809,16 +1813,17 @@
                     sites and services, to assist our campaigns and to provide personalised content.</span>
                 <br />
                 <span data-i18n="cookie.banner_more">For more information see our</span>
-                <a class="mb-2 text-sm cursor-pointer font-semibold transition-colors hover:text-[#634647] underline underline-offset-2"
+                <a class="legal-page-link mb-2 text-sm cursor-pointer font-semibold transition-colors hover:text-[#634647] underline underline-offset-2"
+                    href="legal.html?doc=privacidad" target="_blank" rel="noopener"
                     id="open-cookies-policy" data-i18n="cookie.link_text">Privacy Policy</a>
             </p>
 
             <div class="flex w-full items-center justify-between mt-2">
-                <button id="cookie-more-options"
-                    class="mb-2 text-sm text-zinc-600 cursor-pointer font-semibold transition-colors hover:text-[#634647] hover:underline underline-offset-2"
+                <a id="cookie-more-options" href="legal.html?doc=cookies" target="_blank" rel="noopener"
+                    class="legal-page-link mb-2 text-sm text-zinc-600 cursor-pointer font-semibold transition-colors hover:text-[#634647] hover:underline underline-offset-2"
                     data-i18n="cookie.more_options">
                     More Options
-                </button>
+                </a>
                 <button id="accept-cookies"
                     class="font-semibold cursor-pointer py-3 px-8 w-max break-keep text-sm rounded-lg transition-colors text-[#634647] hover:text-[#ddad81] bg-[#ddad81] hover:bg-[#634647]"
                     type="button" data-i18n="cookie.accept_btn">
@@ -1831,7 +1836,7 @@
     <!-- ========================================== -->
     <!-- JUTBA FULL READING MODAL                   -->
     <!-- ========================================== -->
-    <div id="jutba-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center p-3 sm:p-4 md:p-6 bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="jutba-modal-title">
+    <div id="jutba-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center p-3 sm:p-4 md:p-6 bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="jutba-modal-tag">
         <div class="jutba-modal-box w-full max-w-3xl max-h-[92vh] sm:max-h-[90vh] bg-[#fbf9f5] rounded-2xl sm:rounded-3xl border border-[#a87c2b]/30 shadow-[0_25px_60px_rgba(0,0,0,0.35)] flex flex-col overflow-hidden relative">
             
             <!-- Modal Header -->
@@ -1856,7 +1861,7 @@
                     <span class="material-symbols-outlined text-sm text-primary">verified</span>
                     <span data-i18n="khutba.modal_source">Compartido por el Imán Yusuf • Mezquita Arrahma</span>
                 </div>
-                <button type="button" id="jutba-modal-bottom-close" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-primary text-white font-['Outfit'] text-xs font-bold uppercase tracking-widest hover:bg-on-primary-fixed-variant transition-colors text-center" data-i18n="khutba.modal_close">
+                <button type="button" id="jutba-modal-bottom-close" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-primary text-white font-body-md text-xs font-bold uppercase tracking-widest hover:bg-on-primary-fixed-variant transition-colors text-center" data-i18n="khutba.modal_close">
                     Cerrar lectura
                 </button>
             </div>
@@ -1864,6 +1869,6 @@
         </div>
     </div>
 
-    <script src="assets/main.js?v=2.2" defer></script>
+    <script src="assets/main.js?v=2.7" defer></script>
 </body>
 </html>

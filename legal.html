@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Microsoft Clarity Analytics (Solo si hay consentimiento previo) -->
     <script type="text/javascript">
         if (localStorage.getItem('cookiesAccepted') === 'true') {
@@ -14,93 +14,537 @@
             })(window, document, "clarity", "script", "yd3a9thuo2");
         }
     </script>
-    <title>Aviso Legal y Privacidad - Mezquita Arrahma</title>
-    <meta name="description" content="Términos legales y políticas de privacidad de la Mezquita Arrahma.">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
+    <title id="page-doc-title">Aviso Legal y Privacidad — Mezquita Arrahma</title>
+    <meta name="description" content="Aviso Legal, Política de Privacidad y Política de Cookies de la Mezquita Arrahma en Palma de Mallorca.">
+    <link rel="icon" type="image/webp" href="assets/IMG_3602.webp">
+
+    <!-- Fontshare + Google Fonts (Boska / Satoshi / IBM Plex Sans / Arabic / Bengali) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@2,1&display=swap" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@2,1&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: '#2C5F44',
-                        surface: '#faf8f4',
+                        "primary": "#a87c2b",
+                        "primary-fixed-dim": "#e9c176",
+                        "surface": "#fbf9f5",
+                        "on-surface": "#1b1c1a",
+                        "on-surface-variant": "#4e4639",
+                    },
+                    spacing: {
+                        "gutter": "2rem",
+                        "margin-mobile": "1.25rem",
+                        "section-gap": "5rem",
+                    },
+                    maxWidth: {
+                        "container-max": "1280px",
                     },
                     fontFamily: {
-                        'outfit': ['Outfit', 'sans-serif'],
-                        'body': ['Plus Jakarta Sans', 'sans-serif'],
+                        "sans": ["Satoshi", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "body-md": ["Satoshi", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "headline-md": ["Boska", "IBM Plex Sans Arabic", "Amiri", "Noto Sans Bengali", "serif"],
+                        "headline-sm": ["Boska", "IBM Plex Sans Arabic", "Amiri", "Noto Sans Bengali", "serif"],
+                        "display-lg": ["Boska", "IBM Plex Sans Arabic", "Amiri", "Noto Sans Bengali", "serif"],
+                        "label-caps": ["Satoshi", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "legal": ["IBM Plex Sans", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
+                        "tertiary": ["IBM Plex Sans", "IBM Plex Sans Arabic", "Noto Sans Bengali", "sans-serif"],
                     }
                 }
             }
         }
     </script>
+    <link rel="stylesheet" href="assets/style.css?v=2.5">
+    <script src="assets/i18n.js"></script>
 </head>
 
-<body class="bg-surface font-body text-gray-800 antialiased selection:bg-primary/20 selection:text-primary">
+<body class="bg-[#faf7f2] font-body-md text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary/20 selection:text-primary">
 
-    <!-- Simple Header -->
-    <header class="bg-[#11261a] py-6 sticky top-0 z-50 shadow-md">
-        <div class="container mx-auto px-6 text-center">
-            <a href="index.html" class="inline-block hover:opacity-80 transition-opacity">
-                <img src="assets/logo_header.webp" alt="Mezquita Arrahma Logo" class="h-10 mx-auto">
+    <!-- Header (Idéntico al principal: limpio en móvil con logo + menú rojo) -->
+    <header class="fixed w-full top-0 z-50 bg-[#000000] border-b border-amber-500/10 shadow-[0_4px_24px_rgba(0,0,0,0.65)] transition-all duration-300" id="navbar">
+        <div class="flex justify-between items-center px-6 md:px-12 py-3 w-full">
+            <!-- Brand -->
+            <a class="flex items-center gap-2 group cursor-pointer" href="index.html">
+                <picture>
+                    <source srcset="assets/logo_header.webp" type="image/webp" />
+                    <img alt="Arrahma Logo" width="512" height="160"
+                        class="h-12 md:h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+                        style="clip-path: inset(0 0 30% 0); mix-blend-mode: screen;"
+                        src="assets/logo_header.png" />
+                </picture>
             </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-10 lg:gap-14">
+                <a class="text-white/80 hover:text-primary transition-all duration-300 font-body-md text-sm hover:bg-white/5 rounded px-3 py-2"
+                    href="index.html#inicio" data-i18n="nav.home">Inicio</a>
+                <a class="text-white/80 hover:text-primary transition-all duration-300 font-body-md text-sm hover:bg-white/5 rounded px-3 py-2"
+                    href="index.html#horarios" data-i18n="nav.times">Horarios</a>
+                <a class="text-white/80 hover:text-primary transition-all duration-300 font-body-md text-sm hover:bg-white/5 rounded px-3 py-2"
+                    href="index.html#jutba" data-i18n="nav.khutba">Jutba del Viernes</a>
+                <a class="text-white/80 hover:text-primary transition-all duration-300 font-body-md text-sm hover:bg-white/5 rounded px-3 py-2"
+                    href="index.html#consulta" data-i18n="nav.ask">Consulta al Imán</a>
+                <a class="text-white/80 hover:text-primary transition-all duration-300 font-body-md text-sm hover:bg-white/5 rounded px-3 py-2"
+                    href="ramadan.html" data-i18n="nav.ramadan">Ramadán</a>
+                <a class="text-white/80 hover:text-primary transition-all duration-300 font-body-md text-sm hover:bg-white/5 rounded px-3 py-2"
+                    href="index.html#donde-estamos" data-i18n="nav.location">Dónde estamos</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-5">
+                <!-- Desktop Language Selector -->
+                <div class="hidden md:block relative lang-selector-wrapper">
+                    <button aria-label="Cambiar idioma / Select language" aria-expanded="false"
+                        class="lang-dropdown-btn flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/5 hover:bg-white/15 transition-all duration-300 border border-white/10 text-white font-medium text-xs">
+                        <img class="current-lang-flag rounded-[2px] shadow-sm" src="https://flagcdn.com/w20/es.png" srcset="https://flagcdn.com/w40/es.png 2x" width="18" height="12" alt="Español">
+                        <span class="current-lang-code uppercase font-semibold text-white/90">ES</span>
+                        <span class="material-symbols-outlined text-[16px] text-white/60 transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div class="lang-dropdown-menu hidden absolute right-0 mt-2 w-44 bg-[#11261a]/95 backdrop-blur-md border border-white/15 rounded-2xl shadow-2xl overflow-hidden z-50 py-1.5 transition-all duration-200">
+                        <button data-lang="es" class="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/es.png" srcset="https://flagcdn.com/w40/es.png 2x" width="18" height="12" alt="Español" class="rounded-[2px]">
+                            <span>Español</span>
+                        </button>
+                        <button data-lang="ar" class="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/sa.png" srcset="https://flagcdn.com/w40/sa.png 2x" width="18" height="12" alt="العربية" class="rounded-[2px]">
+                            <span>العربية</span>
+                        </button>
+                        <button data-lang="fr" class="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/fr.png" srcset="https://flagcdn.com/w40/fr.png 2x" width="18" height="12" alt="Français" class="rounded-[2px]">
+                            <span>Français</span>
+                        </button>
+                        <button data-lang="en" class="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/gb.png" srcset="https://flagcdn.com/w40/gb.png 2x" width="18" height="12" alt="English" class="rounded-[2px]">
+                            <span>English</span>
+                        </button>
+                        <button data-lang="bn" class="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/bd.png" srcset="https://flagcdn.com/w40/bd.png 2x" width="18" height="12" alt="বাংলা" class="rounded-[2px]">
+                            <span>বাংলা</span>
+                        </button>
+                        <button data-lang="ur" class="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/pk.png" srcset="https://flagcdn.com/w40/pk.png 2x" width="18" height="12" alt="اردو" class="rounded-[2px]">
+                            <span>اردو</span>
+                        </button>
+                    </div>
+                </div>
+
+                <a href="https://quran.com/es" target="_blank" rel="noopener noreferrer"
+                    class="hidden md:flex items-center gap-2 bg-gradient-to-r from-amber-700 to-yellow-600 text-white px-5 py-2.5 rounded-full text-xs font-semibold hover:from-amber-600 hover:to-yellow-500 transition-all duration-300 shadow-[0_4px_20px_rgba(180,120,20,0.35)] border border-amber-500/30">
+                    <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                    <span data-i18n="hero.quran">Leer y Escuchar el Corán</span>
+                </a>
+
+                <!-- Mobile Menu Toggle (Rojo Marroquí) -->
+                <button aria-label="Abrir menú" aria-expanded="false"
+                    class="md:hidden text-[#E5383B] hover:text-[#ff4d50] p-2.5 active:scale-95 transition-all duration-150" id="mobile-menu-btn">
+                    <span class="material-symbols-outlined text-[30px]">menu</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Content -->
-    <main class="container mx-auto px-6 py-16 max-w-3xl min-h-[70vh]">
-        <a href="index.html" class="inline-flex items-center gap-2 text-primary hover:underline font-semibold mb-8">
-            ← Volver al inicio
-        </a>
+    <!-- Mobile Navigation Menu -->
+    <div class="fixed inset-0 bg-black z-40 hidden flex-col pt-24 px-margin-mobile pb-32 overflow-y-auto" id="mobile-menu">
+        <nav class="flex flex-col gap-6 items-center flex-1">
+            <a class="text-primary-fixed-dim font-bold font-headline-sm text-xl py-3 w-full text-center hover:bg-white/5 rounded-lg transition-colors"
+                href="index.html#inicio" data-i18n="nav.home">Inicio</a>
+            <a class="text-white/80 font-headline-sm text-xl py-3 w-full text-center hover:bg-white/5 rounded-lg transition-colors"
+                href="index.html#horarios" data-i18n="nav.times">Horarios</a>
+            <a class="text-white/80 font-headline-sm text-xl py-3 w-full text-center hover:bg-white/5 rounded-lg transition-colors"
+                href="index.html#jutba" data-i18n="nav.khutba">Jutba del Viernes</a>
+            <a class="text-white/80 font-headline-sm text-xl py-3 w-full text-center hover:bg-white/5 rounded-lg transition-colors"
+                href="index.html#donde-estamos" data-i18n="nav.location">Dónde estamos</a>
 
-        <h1 class="font-outfit text-4xl font-bold text-primary mb-10">Legal y Privacidad</h1>
+            <div class="w-12 h-px bg-white/20 my-2"></div>
 
-        <div class="space-y-12 bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100">
-            
-            <section>
-                <h2 class="font-outfit text-2xl font-bold mb-4 text-gray-900">Aviso Legal</h2>
-                <p class="text-gray-600 leading-relaxed mb-4">
-                    Este sitio web ha sido diseñado para proporcionar información y servicios a la comunidad de la Mezquita Arrahma, situada en Palma de Mallorca.
-                </p>
-                <p class="text-gray-600 leading-relaxed">
-                    Todo el contenido (textos, imágenes, estructura) es propiedad de la Mezquita Arrahma o se utiliza bajo licencia. Queda prohibida la reproducción total o parcial sin consentimiento explícito.
-                </p>
-            </section>
+            <!-- Mobile Language Selector -->
+            <div class="w-full flex justify-center py-2">
+                <div class="relative lang-selector-wrapper">
+                    <button aria-label="Cambiar idioma / Select language" aria-expanded="false"
+                        class="lang-dropdown-btn flex items-center gap-3 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 border border-white/15 text-white font-medium text-sm">
+                        <img class="current-lang-flag rounded-[2px]" src="https://flagcdn.com/w20/es.png" srcset="https://flagcdn.com/w40/es.png 2x" width="22" height="15" alt="Español">
+                        <span class="current-lang-code uppercase font-semibold text-white">ES</span>
+                        <span class="text-white/70 text-xs font-normal current-lang-name">Español</span>
+                        <span class="material-symbols-outlined text-[18px] text-white/60 transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div class="lang-dropdown-menu hidden absolute left-1/2 -translate-x-1/2 mt-2 w-52 bg-[#11261a]/95 backdrop-blur-md border border-white/15 rounded-2xl shadow-2xl overflow-hidden z-50 py-2">
+                        <button data-lang="es" class="w-full flex items-center gap-3 px-5 py-3 text-sm text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/es.png" srcset="https://flagcdn.com/w40/es.png 2x" width="20" height="14" alt="Español" class="rounded-[2px]">
+                            <span>Español</span>
+                        </button>
+                        <button data-lang="ar" class="w-full flex items-center gap-3 px-5 py-3 text-sm text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/sa.png" srcset="https://flagcdn.com/w40/sa.png 2x" width="20" height="14" alt="العربية" class="rounded-[2px]">
+                            <span>العربية</span>
+                        </button>
+                        <button data-lang="fr" class="w-full flex items-center gap-3 px-5 py-3 text-sm text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/fr.png" srcset="https://flagcdn.com/w40/fr.png 2x" width="20" height="14" alt="Français" class="rounded-[2px]">
+                            <span>Français</span>
+                        </button>
+                        <button data-lang="en" class="w-full flex items-center gap-3 px-5 py-3 text-sm text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/gb.png" srcset="https://flagcdn.com/w40/gb.png 2x" width="20" height="14" alt="English" class="rounded-[2px]">
+                            <span>English</span>
+                        </button>
+                        <button data-lang="bn" class="w-full flex items-center gap-3 px-5 py-3 text-sm text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/bd.png" srcset="https://flagcdn.com/w40/bd.png 2x" width="20" height="14" alt="বাংলা" class="rounded-[2px]">
+                            <span>বাংলা</span>
+                        </button>
+                        <button data-lang="ur" class="w-full flex items-center gap-3 px-5 py-3 text-sm text-white/90 hover:bg-white/10 hover:text-white transition-colors">
+                            <img src="https://flagcdn.com/w20/pk.png" srcset="https://flagcdn.com/w40/pk.png 2x" width="20" height="14" alt="اردو" class="rounded-[2px]">
+                            <span>اردو</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
 
-            <section>
-                <h2 class="font-outfit text-2xl font-bold mb-4 text-gray-900">Política de Privacidad</h2>
-                <p class="text-gray-600 leading-relaxed mb-4">
-                    En la Mezquita Arrahma respetamos profundamente su privacidad. Si utiliza nuestro formulario de contacto para escribir al Imán, la información proporcionada (nombre, correo, mensaje) se tratará de manera estrictamente confidencial y se utilizará única y exclusivamente para responder a su consulta.
-                </p>
-                <p class="text-gray-600 leading-relaxed">
-                    No compartimos, vendemos ni cedemos datos personales a terceros bajo ninguna circunstancia, salvo imperativo legal.
-                </p>
-            </section>
+            <a href="https://quran.com/es" target="_blank" rel="noopener noreferrer"
+                class="bg-gradient-to-r from-amber-700 to-yellow-600 text-white px-8 py-3.5 rounded-full font-semibold text-base w-full max-w-xs mt-2 shadow-[0_4px_25px_rgba(180,120,20,0.4)] flex items-center justify-center gap-2 border border-amber-500/30">
+                <span class="material-symbols-outlined text-[20px]">menu_book</span>
+                <span data-i18n="hero.quran">Leer y Escuchar el Corán</span>
+            </a>
+        </nav>
+    </div>
 
-            <section>
-                <h2 class="font-outfit text-2xl font-bold mb-4 text-gray-900">Política de Cookies</h2>
-                <p class="text-gray-600 leading-relaxed mb-4">
-                    Utilizamos cookies técnicas estrictamente necesarias para el correcto funcionamiento de la web (por ejemplo, para guardar sus preferencias de idioma o saber si ha aceptado este aviso).
-                </p>
-                <p class="text-gray-600 leading-relaxed">
-                    También podríamos utilizar cookies analíticas anónimas para medir el tráfico y mejorar la web. Puede revocar su consentimiento en cualquier momento borrando el historial de cookies de su navegador.
-                </p>
-            </section>
+    <!-- Main Legal Content -->
+    <main class="flex-1 pt-[88px] pb-16 px-margin-mobile md:px-gutter" style="background: linear-gradient(180deg, #faf7f2 0%, #f5efe4 55%, #eee6d8 100%);">
+        <div class="max-w-3xl mx-auto pt-6 md:pt-10">
+
+            <!-- Eyebrow -->
+            <div class="inline-flex items-center gap-2 mb-3">
+                <span class="w-6 h-[2px] bg-primary rounded-full"></span>
+                <span class="font-body-md text-xs font-bold text-primary uppercase tracking-widest" data-i18n="footer.legal">Legal</span>
+            </div>
+
+            <!-- Dynamic Title -->
+            <h1 id="legal-main-title" class="font-headline-md text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-on-surface mb-6" style="text-wrap: balance;">
+                Aviso Legal
+            </h1>
+
+            <!-- Section Switcher Pills -->
+            <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Documentos legales">
+                <button type="button" data-doc="aviso-legal"
+                    class="legal-tab-btn px-4 py-2 rounded-full font-body-md text-xs font-bold uppercase tracking-wider border-[1.5px] transition-all duration-200 active:scale-[0.97]">
+                    <span data-i18n="footer.legal1">Aviso Legal</span>
+                </button>
+                <button type="button" data-doc="privacidad"
+                    class="legal-tab-btn px-4 py-2 rounded-full font-body-md text-xs font-bold uppercase tracking-wider border-[1.5px] transition-all duration-200 active:scale-[0.97]">
+                    <span data-i18n="footer.legal2">Privacidad</span>
+                </button>
+                <button type="button" data-doc="cookies"
+                    class="legal-tab-btn px-4 py-2 rounded-full font-body-md text-xs font-bold uppercase tracking-wider border-[1.5px] transition-all duration-200 active:scale-[0.97]">
+                    <span data-i18n="footer.legal3">Política de Cookies</span>
+                </button>
+            </div>
+
+            <!-- Legal Document Card -->
+            <article class="bg-white rounded-2xl p-6 sm:p-8 md:p-10 border-[1.5px] border-[#1c1b18]/30 shadow-[0_12px_35px_rgba(28,27,24,0.06)] relative overflow-hidden font-legal">
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#006233] via-[#a87c2b] to-[#C1272D]"></div>
+
+                <!-- Panel 1: Aviso Legal -->
+                <div id="doc-aviso-legal" class="legal-doc-panel space-y-6 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                    <div>
+                        <h2 class="font-headline-sm text-xl font-bold text-on-surface tracking-tight mb-2">1. Datos identificativos</h2>
+                        <p>En cumplimiento con el deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se informa que la entidad titular de este sitio web es la comunidad <strong>Mezquita Arrahma</strong>, con sede en <strong>Carrer Hort de Torrella, 11C, 07005 Palma, Illes Balears</strong> y correo electrónico de contacto <a href="mailto:Skimarrakech@gmail.com" class="text-primary font-semibold underline underline-offset-2">Skimarrakech@gmail.com</a>.</p>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-xl font-bold text-on-surface tracking-tight mb-2">2. Usuarios</h2>
+                        <p>El acceso y uso de este portal atribuye la condición de usuario, que acepta desde dicho acceso las condiciones generales de uso aquí reflejadas.</p>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-xl font-bold text-on-surface tracking-tight mb-2">3. Uso del portal</h2>
+                        <p>Mezquita Arrahma facilita el acceso a horarios de oración, enseñanzas comunitarias y canales de orientación espiritual. El usuario se compromete a hacer un uso adecuado y respetuoso de los contenidos y servicios ofrecidos.</p>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-xl font-bold text-on-surface tracking-tight mb-2">4. Propiedad intelectual</h2>
+                        <p>Mezquita Arrahma, por sí o como cesionaria, es titular de los derechos de propiedad intelectual de su página web y de los elementos contenidos en la misma (textos, fotografías, diseño y logotipos). Queda prohibida su reproducción o distribución sin autorización previa.</p>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Política de Privacidad -->
+                <div id="doc-privacidad" class="legal-doc-panel hidden space-y-6 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                    <div>
+                        <h2 class="font-headline-sm text-xl font-bold text-on-surface tracking-tight mb-2">1. Tratamiento de datos</h2>
+                        <p>En <strong>Mezquita Arrahma</strong> nos comprometemos a proteger y respetar tu privacidad conforme al Reglamento General de Protección de Datos (RGPD) y la LOPDGDD. Esta política detalla cómo tratamos cualquier dato personal que nos facilites.</p>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-xl font-bold text-on-surface tracking-tight mb-2">2. Finalidad y confidencialidad</h2>
+                        <p>Los datos proporcionados a través del formulario de orientación o correo electrónico (nombre, dirección de correo y consulta) se tratan con estricta confidencialidad y se utilizan única y exclusivamente para atender y responder a tu consulta. No cedemos ni compartimos tus datos con terceros salvo obligación legal.</p>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-xl font-bold text-on-surface tracking-tight mb-2">3. Conservación</h2>
+                        <p>Los datos se conservarán únicamente durante el tiempo necesario para atender tu solicitud y cumplir con las obligaciones legales aplicables.</p>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-xl font-bold text-on-surface tracking-tight mb-2">4. Derechos del usuario</h2>
+                        <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición y limitación del tratamiento escribiendo a <a href="mailto:Skimarrakech@gmail.com" class="text-primary font-semibold underline underline-offset-2">Skimarrakech@gmail.com</a>.</p>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Política de Cookies -->
+                <div id="doc-cookies" class="legal-doc-panel hidden space-y-6 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                    <div>
+                        <h2 class="font-headline-sm text-xl font-bold text-on-surface tracking-tight mb-2">1. ¿Qué son las cookies?</h2>
+                        <p>Una cookie o almacenamiento local es un pequeño fichero que se guarda en tu dispositivo al navegar por determinadas páginas web para recordar preferencias básicas de navegación.</p>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-xl font-bold text-on-surface tracking-tight mb-2">2. Tipos de cookies utilizadas</h2>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Cookies técnicas necesarias:</strong> Permiten recordar el idioma seleccionado y el estado de aceptación del aviso de cookies.</li>
+                            <li><strong>Cookies de análisis (opcionales):</strong> Solo se activan si aceptas expresamente el banner de cookies (Microsoft Clarity) para conocer de forma agregada y anónima el uso de la web y mejorar su experiencia.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-xl font-bold text-on-surface tracking-tight mb-2">3. Revocación y eliminación</h2>
+                        <p>Puedes permitir, bloquear o eliminar las cookies almacenadas en tu dispositivo en cualquier momento desde los ajustes de privacidad de tu navegador.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Botón sencillo de Volver atrás con memoria de sección -->
+            <div class="mt-8 flex justify-center">
+                <button type="button" id="legal-back-btn"
+                    class="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-[#1c1b18] hover:bg-[#966d24] text-white font-body-md text-xs font-bold uppercase tracking-widest shadow-[0_6px_20px_rgba(28,27,24,0.16)] active:scale-[0.97] transition-all duration-200">
+                    <span class="material-symbols-outlined text-base text-[#fbca1f] rtl:rotate-180">arrow_back</span>
+                    <span id="legal-back-label">Volver atrás</span>
+                </button>
+            </div>
 
         </div>
     </main>
 
-    <!-- Simple Footer -->
-    <footer class="bg-[#11261a] text-white/70 py-8 text-center text-sm border-t border-white/10">
-        <p>© 2024 Mezquita Arrahma. Todos los derechos reservados.</p>
+    <!-- Moroccan Divider -->
+    <div class="moroccan-divider" aria-hidden="true">
+        <svg viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1200" height="40" fill="#eee6d8"/>
+            <rect x="0" y="8" width="1200" height="24" fill="#006233" opacity="0.9"/>
+            <rect x="0" y="6" width="1200" height="2" fill="#a87c2b"/>
+            <rect x="0" y="32" width="1200" height="2" fill="#a87c2b"/>
+            <pattern id="zellige_legal" x="0" y="0" width="60" height="40" patternUnits="userSpaceOnUse">
+                <polygon points="30,10 40,20 30,30 20,20" fill="#C1272D" opacity="0.85"/>
+                <polygon points="30,12 38,20 30,28 22,20" fill="none" stroke="#a87c2b" stroke-width="1"/>
+                <circle cx="10" cy="20" r="3" fill="#a87c2b" opacity="0.6"/>
+                <circle cx="50" cy="20" r="3" fill="#a87c2b" opacity="0.6"/>
+            </pattern>
+            <rect x="0" y="0" width="1200" height="40" fill="url(#zellige_legal)"/>
+        </svg>
+    </div>
+
+    <!-- Footer completo (idéntico al de la web principal) -->
+    <footer class="bg-[#000000] w-full py-section-gap">
+        <div class="flex flex-col md:grid md:grid-cols-12 gap-10 md:gap-gutter px-margin-mobile md:px-gutter max-w-container-max mx-auto items-center md:items-start">
+            <!-- Logo -->
+            <div class="md:col-span-4 flex flex-col items-center justify-center order-1 md:order-2">
+                <a href="index.html"
+                    class="w-36 h-36 md:w-32 md:h-32 rounded-full overflow-hidden border border-primary/20 bg-white/5 p-2 flex items-center justify-center cursor-pointer group hover:scale-105 transition-transform duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+                    <picture>
+                        <source srcset="assets/IMG_3602.webp" type="image/webp" />
+                        <img alt="Arrahma Logo" loading="lazy"
+                            class="w-full h-full object-contain scale-110 group-hover:scale-125 transition-transform duration-300"
+                            src="assets/IMG_3602.jpg" />
+                    </picture>
+                </a>
+            </div>
+
+            <!-- Colaboración -->
+            <div class="md:col-span-4 flex flex-col gap-4 order-2 md:order-1 text-center md:text-left items-center md:items-start">
+                <span class="font-label-caps text-xs text-primary/80 mb-1 uppercase tracking-widest"
+                    data-i18n="footer.colab">Colaboración</span>
+                <p class="font-body-md text-sm md:text-base text-white/70 leading-relaxed max-w-sm md:max-w-none"
+                    data-i18n="footer.colab_desc">
+                    Este espacio digital ha sido creado con amor para acercar más a nuestra querida comunidad.
+                </p>
+            </div>
+
+            <!-- Navegación & Legal -->
+            <div class="md:col-span-4 w-full flex flex-row justify-center md:justify-end gap-12 md:gap-16 order-3 md:order-3 pt-6 md:pt-0 border-t border-white/10 md:border-t-0">
+                <div class="flex flex-col gap-4 text-left">
+                    <span class="font-label-caps text-white/40 mb-1 uppercase tracking-widest text-[11px] md:text-xs"
+                        data-i18n="footer.nav">Navegación</span>
+                    <nav class="flex flex-col gap-3 items-start">
+                        <a class="font-body-md text-sm text-white/70 hover:text-white tracking-wide transition-colors"
+                            href="index.html#inicio" data-i18n="nav.home">Inicio</a>
+                        <a class="font-body-md text-sm text-white/70 hover:text-white tracking-wide transition-colors"
+                            href="index.html#horarios" data-i18n="nav.times">Horarios</a>
+                        <a class="font-body-md text-sm text-white/70 hover:text-white tracking-wide transition-colors"
+                            href="index.html#consulta" data-i18n="nav.ask">Consulta al Imán</a>
+                        <a class="font-body-md text-sm text-white/70 hover:text-white tracking-wide transition-colors"
+                            href="index.html#donde-estamos" data-i18n="nav.location">Dónde estamos</a>
+                    </nav>
+                </div>
+                <div class="flex flex-col gap-4 text-left font-legal">
+                    <span class="font-legal text-white/45 mb-1 uppercase tracking-widest text-[11px] md:text-xs font-semibold"
+                        data-i18n="footer.legal">Legal</span>
+                    <nav class="flex flex-col gap-3 items-start">
+                        <a href="legal.html?doc=aviso-legal" data-doc-link="aviso-legal"
+                            class="font-legal text-sm text-white/75 hover:text-white tracking-wide transition-colors"
+                            data-i18n="footer.legal1">Aviso Legal</a>
+                        <a href="legal.html?doc=privacidad" data-doc-link="privacidad"
+                            class="font-legal text-sm text-white/75 hover:text-white tracking-wide transition-colors"
+                            data-i18n="footer.legal2">Privacidad</a>
+                        <a href="legal.html?doc=cookies" data-doc-link="cookies"
+                            class="font-legal text-sm text-white/75 hover:text-white tracking-wide transition-colors"
+                            data-i18n="footer.legal3">Política de Cookies</a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="md:col-span-12 mt-12 pt-8 border-t border-white/10 flex flex-col items-center justify-center gap-2 order-4 font-legal">
+                <p class="font-legal text-white/50 text-xs sm:text-sm text-center" data-i18n="footer.rights">
+                    © 2024 Mezquita Arrahma. Todos los derechos reservados.
+                </p>
+                <p class="font-legal text-white/35 text-xs text-center mt-2 tracking-wider uppercase opacity-85 hover:opacity-100 transition-opacity duration-300">
+                    <a class="hover:text-primary transition-colors flex items-center gap-1.5 justify-center"
+                        href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="footer.made_by">Made by</span>
+                        <span class="font-bold text-white/60 hover:text-white transition-colors">MYNEXT</span>
+                    </a>
+                </p>
+            </div>
+        </div>
     </footer>
 
+    <script>
+        (function () {
+            // 1. Mobile Menu Toggle (Rojo Marroquí en hamburguesa y X)
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            let menuOpen = false;
+
+            function updateMenu() {
+                if (!mobileMenu || !mobileMenuBtn) return;
+                if (menuOpen) {
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenu.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                    mobileMenuBtn.innerHTML = '<span class="material-symbols-outlined text-[30px]">close</span>';
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                    mobileMenuBtn.setAttribute('aria-label', 'Cerrar menú');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                    document.body.style.overflow = '';
+                    mobileMenuBtn.innerHTML = '<span class="material-symbols-outlined text-[30px]">menu</span>';
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    mobileMenuBtn.setAttribute('aria-label', 'Abrir menú');
+                }
+            }
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    menuOpen = !menuOpen;
+                    updateMenu();
+                });
+            }
+
+            // 2. Selección dinámica de documento legal (?doc=aviso-legal | privacidad | cookies)
+            const titleMap = {
+                'aviso-legal': { es: 'Aviso Legal', ar: 'إشعار قانوني', fr: 'Mentions Légales', en: 'Legal Notice', bn: 'আইনি বিজ্ঞপ্তি', ur: 'قانونی نوٹس' },
+                'privacidad': { es: 'Política de Privacidad', ar: 'سياسة الخصوصية', fr: 'Politique de Confidentialité', en: 'Privacy Policy', bn: 'গোপনীয়তা নীতি', ur: 'رازداری کی پالیسی' },
+                'cookies': { es: 'Política de Cookies', ar: 'سياسة ملفات تعريف الارتباط', fr: 'Politique des Cookies', en: 'Cookie Policy', bn: 'কুকি নীতি', ur: 'کوکیز پالیسی' }
+            };
+            const backLabelMap = {
+                es: 'Volver atrás',
+                ar: 'العودة للخلف',
+                fr: 'Retour',
+                en: 'Go back',
+                bn: 'পিছনে যান',
+                ur: 'واپس جائیں'
+            };
+
+            const validDocs = ['aviso-legal', 'privacidad', 'cookies'];
+            let activeDoc = new URLSearchParams(window.location.search).get('doc') || 'aviso-legal';
+            if (!validDocs.includes(activeDoc)) activeDoc = 'aviso-legal';
+
+            function renderActiveDoc(doc, pushUrl) {
+                activeDoc = validDocs.includes(doc) ? doc : 'aviso-legal';
+                const lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'es';
+
+                document.querySelectorAll('.legal-doc-panel').forEach(panel => {
+                    panel.classList.toggle('hidden', panel.id !== 'doc-' + activeDoc);
+                });
+
+                document.querySelectorAll('.legal-tab-btn').forEach(btn => {
+                    const isCurrent = btn.getAttribute('data-doc') === activeDoc;
+                    btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+                    if (isCurrent) {
+                        btn.className = "legal-tab-btn px-4 py-2 rounded-full font-body-md text-xs font-bold uppercase tracking-wider border-[1.5px] border-[#1c1b18] bg-[#1c1b18] text-white shadow-sm transition-all duration-200 active:scale-[0.97]";
+                    } else {
+                        btn.className = "legal-tab-btn px-4 py-2 rounded-full font-body-md text-xs font-bold uppercase tracking-wider border-[1.5px] border-[#1c1b18]/30 bg-white text-[#1c1b18] hover:border-[#1c1b18] transition-all duration-200 active:scale-[0.97]";
+                    }
+                });
+
+                const localizedTitle = (titleMap[activeDoc] && titleMap[activeDoc][lang]) || titleMap[activeDoc].es;
+                const h1 = document.getElementById('legal-main-title');
+                if (h1) h1.textContent = localizedTitle;
+                document.title = localizedTitle + ' — Mezquita Arrahma';
+
+                const backLabel = document.getElementById('legal-back-label');
+                if (backLabel) backLabel.textContent = backLabelMap[lang] || backLabelMap.es;
+
+                if (pushUrl) {
+                    try {
+                        const url = new URL(window.location.href);
+                        url.searchParams.set('doc', activeDoc);
+                        history.replaceState(null, '', url.toString());
+                    } catch (e) {}
+                }
+            }
+
+            document.querySelectorAll('.legal-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    renderActiveDoc(btn.getAttribute('data-doc'), true);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            document.querySelectorAll('[data-doc-link]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    renderActiveDoc(link.getAttribute('data-doc-link'), true);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            // 3. Botón "Volver atrás" con memoria de pestaña / scroll exacto
+            const backBtn = document.getElementById('legal-back-btn');
+            if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                    // Si se abrió en una pestaña nueva (target="_blank"), cerrarla devuelve al instante a la pestaña y scroll originales
+                    if (window.history.length <= 1) {
+                        window.close();
+                    }
+                    // Si el navegador mantiene la pestaña abierta o se navegó en la misma pestaña, restaurar posición exacta
+                    setTimeout(() => {
+                        try {
+                            if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) {
+                                window.history.back();
+                                return;
+                            }
+                        } catch (e) {}
+                        window.location.href = 'index.html?restore_legal=1';
+                    }, 120);
+                });
+            }
+
+            window.addEventListener('languageChanged', () => renderActiveDoc(activeDoc, false));
+            document.addEventListener('DOMContentLoaded', () => {
+                if (typeof setLanguage === 'function') {
+                    setLanguage(currentLang || localStorage.getItem('arrahma_language') || 'es');
+                }
+                renderActiveDoc(activeDoc, false);
+            });
+            renderActiveDoc(activeDoc, false);
+        })();
+    </script>
 </body>
+
 </html>

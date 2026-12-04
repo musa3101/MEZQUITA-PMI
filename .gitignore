@@ -1,2 +1,5 @@
 .chrome_data/
 .DS_Store
+.env
+.env.*
+!.env.example
